@@ -184,6 +184,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
       <button id="migImg">🖼️ Migrar imágenes a Storage</button>
       <button class="primary" id="manOrders">📋 Pedidos <span class="pill" id="ordN"></span></button>
       <button id="exportBtn">Exportar respaldo</button>
+      <button id="impBtn">Importar respaldo</button><input id="impFile" type="file" accept="application/json" hidden>
     </div>
   </div>
   <section id="offersWrap" hidden><h2 class="sec">🔥 Ofertas del momento</h2><div class="strip" id="strip"></div></section>
@@ -477,9 +478,57 @@ $('catList').addEventListener('click', async e => {
     if(await save(async () => { await api('tienda_productos?cat_id=eq.'+encodeURIComponent(id), {method:'PATCH', body:{cat_id:null}, prefer:'return=minimal'}); await api('tienda_categorias?id=eq.'+encodeURIComponent(id), {method:'DELETE'}); }, 'Categoría eliminada')) renderCats();
   }
 });
-$('exportBtn').onclick = () => {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({categorias:cats, productos:prods, enlaces:links, contactos:contacts})], {type:'application/json'})); a.download = 'respaldo-tienda.json'; a.click();
+$('exportBtn').onclick = async () => {
+  toast('Preparando respaldo con imágenes…');
+  const toData = async url => { const b = await (await fetch(url)).blob(); return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); }); };
+  const productos = [];
+  for(const p of prods){
+    let img = p.img || '';
+    if(/^https?:/.test(img)){ try { img = await toData(img); } catch(e){ console.warn('imagen no incluida', p.id, e); } }
+    productos.push({...p, img});
+  }
+  let facturas = [];
+  try { facturas = await api('tienda_facturas?select=*&order=numero.asc'); } catch(e){ console.warn('facturas', e); }
+  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, pedidos:orders, facturas};
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
+  a.download = 'respaldo-tienda-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Respaldo descargado ✓ (' + productos.filter(p => (p.img||'').startsWith('data:')).length + ' imágenes incluidas)');
 };
+async function upsertAll(table, rows){
+  for(let i = 0; i < rows.length; i += 20) await api(table, {method:'POST', body:rows.slice(i, i+20), prefer:'resolution=merge-duplicates,return=minimal'});
+}
+$('impBtn').onclick = () => $('impFile').click();
+$('impFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  let d; try { d = JSON.parse(await f.text()); } catch(err){ toast('El archivo no es válido'); return; }
+  if(!d || !Array.isArray(d.productos)){ toast('Este archivo no es un respaldo de la tienda'); return; }
+  const cat = d.categorias || [], con = d.contactos || [], ped = d.pedidos || [], fac = d.facturas || [];
+  const lk = Object.keys(d.enlaces || {}).map(id => ({id, items:d.enlaces[id]}));
+  if(!confirm('Se restaurarán:\n• ' + d.productos.length + ' productos (' + d.productos.filter(p => (p.img || '').startsWith('data:')).length + ' con imagen)\n• ' + cat.length + ' categorías\n• ' + con.length + ' contactos\n• ' + ped.length + ' pedidos\n• ' + fac.length + ' facturas\n\nLo que tenga el mismo ID se sobrescribe. No se borra nada. ¿Continuar?')) return;
+  toast('Restaurando…');
+  try {
+    await upsertAll('tienda_categorias', cat);
+    const prodRows = [], pics = d.productos.filter(p => (p.img || '').startsWith('data:')).length; let k = 0;
+    for(const p of d.productos){
+      const row = {...p};
+      if((row.img || '').startsWith('data:')){
+        toast('Subiendo imagen ' + (++k) + ' de ' + pics + '…');
+        const old = (prods.find(x => x.id === p.id) || {}).img;
+        row.img = await uploadImg(row.img, p.id);
+        if(old && old !== row.img) delImg(old);
+      }
+      prodRows.push(row);
+    }
+    await upsertAll('tienda_productos', prodRows);
+    await upsertAll('tienda_links', lk);
+    await upsertAll('tienda_contactos', con);
+    await upsertAll('tienda_pedidos', ped);
+  } catch(err){ console.error(err); toast('Falló la restauración (' + err.message + ')'); await load(true); return; }
+  let facMsg = '';
+  if(fac.length){ try { await upsertAll('tienda_facturas', fac); } catch(err){ facMsg = ' Las facturas no se restauraron (siguen guardadas en el archivo).'; } }
+  await load(true); toast('Respaldo restaurado ✓' + facMsg);
+});
 
 const safeUrl = u => { try { const x = new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://'+u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch(e){ return ''; } };
 const host = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } };
