@@ -152,6 +152,10 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 .inv-tot{text-align:right;font-size:1.3rem;font-weight:800;margin:14px 0}.inv-f{text-align:center;color:#555;font-size:.8rem;margin-top:24px}
 #printArea{display:none}
 @media print{body>*{display:none!important}body>#printArea{display:block!important}}
+#foot{border-top:1px solid var(--line);margin-top:34px;padding:26px 16px 90px;text-align:center;color:var(--muted);font-size:.85rem}
+#foot b{color:var(--text)}.fl{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center;margin:12px 0}.fl a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--muted)}.fl a:hover{color:var(--accent)}
+#polBody details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--bg)}
+#polBody summary{cursor:pointer;font-weight:700}.pc{white-space:pre-wrap;color:var(--muted);margin:10px 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -183,6 +187,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
       <button id="manWa">💬 Contactos WhatsApp</button>
       <button id="migImg">🖼️ Migrar imágenes a Storage</button>
       <button class="primary" id="manOrders">📋 Pedidos <span class="pill" id="ordN"></span></button>
+      <button id="manPol">📜 Políticas</button>
       <button id="exportBtn">Exportar respaldo</button>
       <button id="impBtn">Importar respaldo</button><input id="impFile" type="file" accept="application/json" hidden>
     </div>
@@ -199,6 +204,8 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
   </div>
   <div class="grid" id="grid"></div>
 </div>
+
+<footer id="foot"></footer>
 
 <dialog id="detail"><div id="detailBody"></div><div class="row"><button id="detailClose">Cerrar</button></div></dialog>
 
@@ -255,6 +262,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="cart"><div class="dh"><h2>🛒 Mi pedido</h2><button id="cartClear" style="margin-right:8px">Vaciar</button><button id="cartClose">✕</button></div>
   <div id="cartBody"></div><div class="df"><div class="tot"><span>Total</span><span id="cartTotal">Q 0.00</span></div><div class="f" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><input id="cName" placeholder="Tu nombre (opcional)" autocomplete="name"><input id="cPhone" placeholder="Tu teléfono (opcional)" inputmode="tel" autocomplete="tel"></div>
+    <label id="cAcc" hidden style="display:flex;gap:8px;align-items:flex-start;font-size:.82rem;color:var(--text);margin-bottom:10px"><input type="checkbox" id="cAccept" style="width:auto;margin-top:3px"><span>Acepto las <a href="#" data-pol="">políticas de la tienda</a></span></label>
     <div id="cartSend"></div></div></aside>
 <dialog id="ordersDlg" style="width:min(720px,96vw)"><h2>📋 Pedidos de clientes</h2><div class="chips" id="ordTabs"></div><div id="ordList"></div><div class="row"><button id="ordClose">Cerrar</button></div></dialog>
 <dialog id="invFormDlg"><h2>🧾 Generar factura</h2>
@@ -267,6 +275,17 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
   </div>
   <div class="row"><button id="fCancel">Cancelar</button><button class="primary" id="fGo">Confirmar compra y generar factura</button></div></dialog>
 <dialog id="invDlg" style="width:min(700px,96vw)"><div id="invBox"></div><div class="row"><button id="invClose">Cerrar</button><button class="primary" id="invPrint">🖨️ Imprimir / Guardar PDF</button></div></dialog>
+<dialog id="polDlg" style="width:min(640px,96vw)"><h2>📜 Políticas de la tienda</h2><div id="polBody"></div><div class="row"><button id="polClose">Cerrar</button></div></dialog>
+<dialog id="polAdmDlg" style="width:min(680px,96vw)"><h2>📜 Políticas</h2>
+  <p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Solo las marcadas como visibles aparecen en la tienda.</p>
+  <div class="adminbar"><button class="primary" id="polNew">+ Nueva política</button><button id="polTpl">Cargar plantillas de ejemplo</button></div>
+  <div id="polList"></div><div class="row"><button id="polAdmClose">Cerrar</button></div></dialog>
+<dialog id="polFormDlg"><h2 id="polFT">Política</h2>
+  <div class="f"><div class="full"><label for="polT">Título</label><input id="polT"></div>
+  <div class="full"><label for="polC">Contenido</label><textarea id="polC" style="min-height:220px"></textarea></div>
+  <div><label for="polO">Orden</label><input id="polO" type="number" step="1"></div>
+  <div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="polV" style="width:auto"> Visible en la tienda</label></div></div>
+  <div class="row"><button id="polFCancel">Cancelar</button><button class="primary" id="polFSave">Guardar</button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <div id="printArea"></div>
@@ -274,7 +293,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 // ====== CONFIGURACIÓN ======
 const SUPABASE_URL = 'https://qkoswkwdeckjfvvswngs.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_WhuSfN5UpTYaa4nKiiT_aQ_qBCtAYMc';
-const STORE_NAME = 'CODV SHOP 💼';
+const STORE_NAME = '🛍️ Mi Tienda';
 const STORE_TAGLINE = 'Los mejores productos, al mejor precio';
 const INVOICE_NOTE = 'Documento informativo. No sustituye una factura fiscal (FEL).';
 // ===========================
@@ -293,7 +312,7 @@ let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add(
 
 /* ---------- sesión ---------- */
 function saveSess(j){ session = {token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + j.expires_in, email:(j.user&&j.user.email)||(session&&session.email)||''}; try{localStorage.setItem('sess',JSON.stringify(session))}catch(e){} }
-function logout(expired){ session = null; links = {}; orders = []; try{localStorage.removeItem('sess')}catch(e){} if(expired) toast('Sesión vencida: vuelve a entrar'); ui(); render(); }
+function logout(expired){ session = null; links = {}; orders = []; policies = policies.filter(p => p.visible); try{localStorage.removeItem('sess')}catch(e){} if(expired) toast('Sesión vencida: vuelve a entrar'); ui(); render(); }
 async function token(){
   if(!session) return null;
   if(session.exp - Date.now()/1000 < 60){
@@ -320,6 +339,7 @@ async function load(silent){
     if(session){ try { (await api('tienda_links?select=*')).forEach(x => links[x.id] = Array.isArray(x.items) ? x.items : []); } catch(e){ console.warn('tienda_links', e); } }
     try { contacts = await api('tienda_contactos?select=*&order=created_at.asc'); } catch(e){ contacts = []; console.warn('tienda_contactos', e); }
     orders = []; if(session){ try { orders = await api('tienda_pedidos?select=*&order=created_at.desc&limit=200'); } catch(e){ console.warn('tienda_pedidos', e); } } ordersBadge();
+    try { policies = await api('tienda_politicas?select=*&order=orden.asc,titulo.asc'); } catch(e){ policies = []; console.warn('tienda_politicas', e); }
     render();
   } catch(e){ if(!silent) toast('No se pudo cargar el catálogo (' + e.message + ')'); } finally { if(!loaded){ loaded = true; render(); } }
 }
@@ -351,7 +371,7 @@ function render(){
   $('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + (favOnly ? 'Aún no tienes favoritos. Toca el ♡ en un producto.' : 'No hay productos para mostrar.') + '</div>';
   $('heroN').textContent = prods.length + ' productos'; $('heroO').textContent = offers.length + ' ofertas activas';
   $('favN').textContent = favs.size; $('favBtn').classList.toggle('on', favOnly);
-  cartUI(); reveal();
+  cartUI(); footUI(); reveal();
   if(session){
     $('s1').textContent = prods.length; $('s2').textContent = prods.reduce((a,p)=>a+p.qty,0);
     $('s3').textContent = money(prods.reduce((a,p)=>a+p.qty*fprice(p),0));
@@ -489,7 +509,7 @@ $('exportBtn').onclick = async () => {
   }
   let facturas = [];
   try { facturas = await api('tienda_facturas?select=*&order=numero.asc'); } catch(e){ console.warn('facturas', e); }
-  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, pedidos:orders, facturas};
+  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, politicas:policies, pedidos:orders, facturas};
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
   a.download = 'respaldo-tienda-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
@@ -523,6 +543,7 @@ $('impFile').addEventListener('change', async e => {
     await upsertAll('tienda_productos', prodRows);
     await upsertAll('tienda_links', lk);
     await upsertAll('tienda_contactos', con);
+    await upsertAll('tienda_politicas', d.politicas || []);
     await upsertAll('tienda_pedidos', ped);
   } catch(err){ console.error(err); toast('Falló la restauración (' + err.message + ')'); await load(true); return; }
   let facMsg = '';
@@ -662,7 +683,9 @@ function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? 
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'), f = e.target.closest('[data-fav]'), q = e.target.closest('[data-q]');
   if(a) addCart(a.dataset.add);
+  const pl = e.target.closest('[data-pol]'); if(pl){ e.preventDefault(); showPolicies(pl.dataset.pol); return; }
   const w = e.target.closest('a[data-wa]');
+  if(w && policies.some(p => p.visible) && !$('cAccept').checked){ e.preventDefault(); toast('Acepta las políticas para enviar tu pedido'); return; }
   if(w){ const items = getCartItems(); if(items.length){ const nm = $('cName').value.trim(), ph = $('cPhone').value.trim(); w.href = 'https://wa.me/' + waPhone(w.dataset.wa) + '?text=' + encodeURIComponent(orderMsg(items, nm, ph)); registerOrder(items, nm, ph); } }
   if(f) toggleFav(f.dataset.fav, f);
   if(q){ const [id, d] = q.dataset.q.split(':'); setQty(id, +d); }
@@ -758,6 +781,55 @@ $('fGo').onclick = async () => {
 };
 $('invClose').onclick = () => $('invDlg').close();
 $('invPrint').onclick = () => { $('printArea').innerHTML = $('invBox').innerHTML; window.print(); };
+
+let policies = [], editPol = null;
+const POL_TPL = [
+ {titulo:'Envíos y entregas', contenido:'Los pedidos se coordinan por WhatsApp con el vendedor. La forma de entrega, el costo del envío y el tiempo estimado se acuerdan antes de confirmar la compra.\n\nAl recibir tu pedido, revisa que los productos estén completos y en buen estado.'},
+ {titulo:'Cambios y devoluciones', contenido:'Si recibes un producto dañado o distinto al que pediste, avísanos por WhatsApp lo antes posible, con fotos, para revisar tu caso.\n\nLos cambios y devoluciones se evalúan según el estado del producto y lo acordado al momento de la compra. El plazo para solicitarlos se informa al confirmar tu pedido.'},
+ {titulo:'Formas de pago', contenido:'El pago se acuerda directamente con el vendedor por WhatsApp.\n\nUn pedido se considera confirmado solo cuando el vendedor lo confirma y se registra el pago. Los precios y la disponibilidad pueden cambiar sin previo aviso.'},
+ {titulo:'Garantía', contenido:'Los productos se entregan en buen estado. Si presentan una falla de fábrica, comunícate con nosotros por WhatsApp para revisar tu caso según lo acordado en la compra.'},
+ {titulo:'Privacidad de datos', contenido:'Si escribes tu nombre y teléfono al enviar un pedido, los usamos únicamente para atenderlo y emitir tu comprobante de compra.\n\nLos datos se guardan en un servicio de base de datos en la nube. Puedes pedirnos que eliminemos tus datos escribiéndonos por WhatsApp.\n\nTu carrito y tus favoritos se guardan solo en tu propio dispositivo.'}
+];
+function footUI(){
+  const v = policies.filter(p => p.visible);
+  $('foot').innerHTML = '<b>' + esc(STORE_NAME) + '</b>' + (v.length ? '<div class="fl">' + v.map(p => '<a href="#" data-pol="'+esc(p.id)+'">'+esc(p.titulo)+'</a>').join('') + '</div>' : '') +
+    '<div>© ' + new Date().getFullYear() + ' · Todos los derechos reservados</div>';
+  $('cAcc').hidden = !v.length;
+}
+function showPolicies(openId){
+  const v = policies.filter(p => p.visible);
+  $('polBody').innerHTML = v.length ? v.map(p => '<details '+(p.id===openId?'open':'')+'><summary>'+esc(p.titulo)+'</summary><div class="pc">'+esc(p.contenido)+'</div><small style="color:var(--muted)">Actualizado: '+esc(fmtDate((p.updated_at||'').slice(0,10)))+'</small></details>').join('') : '<p>No hay políticas publicadas.</p>';
+  $('polDlg').showModal();
+}
+$('polClose').onclick = () => $('polDlg').close();
+function polRender(){
+  $('polList').innerHTML = policies.length ? policies.map(p => '<div class="crow"><span><b>'+esc(p.titulo)+'</b> <small style="color:var(--muted)">'+(p.visible?'· Visible':'· Oculta')+'</small></span><button data-pe="'+esc(p.id)+'">Editar</button><button class="danger" data-pd="'+esc(p.id)+'">Eliminar</button></div>').join('') : '<p style="color:var(--muted)">Aún no hay políticas.</p>';
+}
+function openPolForm(p){
+  editPol = p || null; $('polFT').textContent = p ? 'Editar política' : 'Nueva política';
+  $('polT').value = p ? p.titulo : ''; $('polC').value = p ? p.contenido : ''; $('polO').value = p ? p.orden : policies.length + 1; $('polV').checked = p ? !!p.visible : false;
+  $('polFormDlg').showModal();
+}
+$('manPol').onclick = () => { polRender(); $('polAdmDlg').showModal(); };
+$('polAdmClose').onclick = () => $('polAdmDlg').close();
+$('polNew').onclick = () => openPolForm(null);
+$('polFCancel').onclick = () => $('polFormDlg').close();
+$('polFSave').onclick = async () => {
+  const titulo = $('polT').value.trim(); if(!titulo){ toast('Escribe un título'); return; }
+  const row = {id: editPol ? editPol.id : Date.now().toString(36) + Math.random().toString(36).slice(2,5), titulo, contenido:$('polC').value, orden:parseInt($('polO').value) || 0, visible:$('polV').checked, updated_at:new Date().toISOString()};
+  if(await save(() => api('tienda_politicas', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'}), 'Política guardada')){ $('polFormDlg').close(); polRender(); }
+};
+$('polList').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-pe]'), de = e.target.closest('[data-pd]');
+  if(ed) openPolForm(policies.find(x => x.id === ed.dataset.pe));
+  if(de && confirm('¿Eliminar esta política?')){ if(await save(() => api('tienda_politicas?id=eq.'+encodeURIComponent(de.dataset.pd), {method:'DELETE'}), 'Política eliminada')) polRender(); }
+});
+$('polTpl').onclick = async () => {
+  const rows = POL_TPL.filter(t => !policies.some(p => p.titulo === t.titulo)).map((t, i) => ({id:Date.now().toString(36) + i, titulo:t.titulo, contenido:t.contenido, orden:policies.length + i + 1, visible:false}));
+  if(!rows.length){ toast('Las plantillas ya existen'); return; }
+  if(!confirm('Se crearán ' + rows.length + ' políticas de ejemplo, ocultas, para que las revises y edites. ¿Continuar?')) return;
+  if(await save(() => api('tienda_politicas', {method:'POST', body:rows, prefer:'return=minimal'}), 'Plantillas creadas (ocultas)')) polRender();
+};
 
 ui(); render();
 load().then(() => { const m = location.hash.match(/^#p-(.+)$/); if(m) showDetail(decodeURIComponent(m[1])); });
