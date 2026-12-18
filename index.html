@@ -156,6 +156,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 #foot b{color:var(--text)}.fl{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center;margin:12px 0}.fl a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--muted)}.fl a:hover{color:var(--accent)}
 #polBody details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--bg)}
 #polBody summary{cursor:pointer;font-weight:700}.pc{white-space:pre-wrap;color:var(--muted);margin:10px 0;line-height:1.6}
+.pk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:.92rem;cursor:pointer}.pk input{width:auto;margin-top:4px}.pk small{display:block;color:var(--muted);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -295,20 +296,29 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
   <div><label for="polO">Orden</label><input id="polO" type="number" step="1"></div>
   <div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="polV" style="width:auto"> Visible en la tienda</label></div></div>
   <div class="row"><button id="polFCancel">Cancelar</button><button class="primary" id="polFSave">Guardar</button></div></dialog>
-<dialog id="acctDlg"><h2>👤 Mi cuenta</h2><div id="acctBody" style="line-height:1.8"></div><div class="row"><button id="acctFac" hidden>🧾 Ver facturas</button><button class="danger" id="acctOut">Cerrar sesión</button><button class="primary" id="acctClose">Cerrar</button></div></dialog>
+<dialog id="acctDlg"><h2>👤 Mi cuenta</h2><div id="acctBody" style="line-height:1.8"></div><div class="row"><button class="danger" id="acctOut">Cerrar sesión</button><button class="primary" id="acctClose">Cerrar</button></div></dialog>
 <dialog id="facDlg" style="width:min(680px,96vw)"><h2>🧾 Facturas</h2>
   <input id="facQ" type="search" placeholder="Buscar por número, nombre o teléfono…" style="margin-bottom:10px">
   <div id="facList"></div><div class="row"><button id="facClose">Cerrar</button></div></dialog>
-<dialog id="rolesDlg" style="width:min(620px,96vw)"><h2>👥 Roles y permisos</h2>
-  <p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Tú, como administrador, ves y editas todo. Aquí das permisos a otras personas. Los clientes nunca ven las facturas.</p>
-  <div id="rolList"></div>
-  <div class="f" style="margin-top:14px;grid-template-columns:1fr auto;align-items:end">
-    <div><label for="rolEmail">Correo de la persona</label><input id="rolEmail" type="email" placeholder="persona@correo.com"></div>
-    <div><label for="rolSel">Rol</label><select id="rolSel"><option value="facturas">Puede ver facturas</option></select></div>
-    <button class="primary full" id="rolAdd">Asignar rol</button>
+<dialog id="rolesDlg" style="width:min(720px,96vw)"><h2>👥 Roles y permisos</h2>
+  <p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Tú, como administrador, puedes todo. Crea roles con las funciones que quieras y asígnalos a otras personas. Los clientes nunca tienen permisos.</p>
+  <div class="chips" id="rolTabs"><button class="chip on" data-rt="roles">Roles</button><button class="chip" data-rt="people">Personas</button></div>
+  <div id="rolPaneRoles"><div class="adminbar"><button class="primary" id="roleNew">+ Nuevo rol</button></div><div id="roleDefs"></div></div>
+  <div id="rolPanePeople" hidden>
+    <div id="rolList"></div>
+    <div class="f" style="margin-top:14px;grid-template-columns:1fr 1fr;align-items:end">
+      <div><label for="rolEmail">Correo de la persona</label><input id="rolEmail" type="email" placeholder="persona@correo.com"></div>
+      <div><label for="rolSel">Rol</label><select id="rolSel"></select></div>
+      <button class="primary full" id="rolAdd">Asignar rol</button>
+    </div>
+    <p style="color:var(--muted);font-size:.8rem;margin:12px 0 0">⚠️ Asigna el rol <b>solo después</b> de que la persona haya creado su cuenta en la tienda. Si no, otra persona podría registrarse con ese correo antes y recibir el permiso.</p>
   </div>
-  <p style="color:var(--muted);font-size:.8rem;margin:12px 0 0">⚠️ Asigna el rol <b>solo después</b> de que la persona haya creado su cuenta en la tienda. Si no, otra persona podría registrarse con ese correo antes y recibir el permiso.</p>
   <div class="row"><button id="rolClose">Cerrar</button></div></dialog>
+<dialog id="roleFormDlg" style="width:min(560px,96vw)"><h2 id="rfT">Nuevo rol</h2>
+  <div class="f"><div class="full"><label for="rfName">Nombre del rol</label><input id="rfName" placeholder="Ej. Vendedor"></div>
+  <div class="full"><label for="rfDesc">Descripción (opcional)</label><input id="rfDesc"></div>
+  <div class="full"><label>Funciones que puede hacer</label><div id="rfPerms"></div></div></div>
+  <div class="row"><button id="rfCancel">Cancelar</button><button class="primary" id="rfSave">Guardar rol</button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <div id="printArea"></div>
@@ -336,7 +346,31 @@ const fprice = p => onSale(p) ? p.price * (1 - p.discount / 100) : p.price;
 let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
 
 /* ---------- sesión ---------- */
-function saveSess(j){ session = {token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + j.expires_in, email:(j.user&&j.user.email)||(session&&session.email)||''}; try{localStorage.setItem('sess',JSON.stringify(session))}catch(e){} }
+function saveSess(j, extra){
+  const prev = session || {};
+  session = {...prev, token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + j.expires_in, email:(j.user && j.user.email) || prev.email || ''};
+  if(extra) Object.assign(session, extra);
+  try { localStorage.setItem('sess', JSON.stringify(session)); } catch(e){}
+}
+function isOwner(){ return !!session && (session.owner || String(session.email).toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
+function can(p){ return isOwner() || (!!session && (session.perms || []).includes(p)); }
+async function fetchPerms(tok, email){
+  const h = {apikey:SUPABASE_KEY, Authorization:'Bearer ' + tok};
+  const r = await fetch(REST + 'tienda_roles?select=rol&email=eq.' + encodeURIComponent(email), {headers:h});
+  const rows = r.ok ? await r.json() : [];
+  if(!rows[0]) return {perms:[], nombre:''};
+  const d = await (await fetch(REST + 'tienda_roles_def?select=*&id=eq.' + encodeURIComponent(rows[0].rol), {headers:h})).json();
+  const def = (d && d[0]) || {};
+  return {perms:Array.isArray(def.permisos) ? def.permisos : [], nombre:def.nombre || ''};
+}
+async function refreshPerms(){
+  try {
+    const t = await token(); if(!t) return;
+    const pr = await fetchPerms(t, session.email);
+    if(!pr.perms.length){ logout(); toast('Tu acceso de equipo fue retirado'); return; }
+    session.perms = pr.perms; session.rolNombre = pr.nombre; localStorage.setItem('sess', JSON.stringify(session)); ui();
+  } catch(e){}
+}
 function logout(expired){ session = null; links = {}; orders = []; policies = policies.filter(p => p.visible); try{localStorage.removeItem('sess')}catch(e){} if(expired) toast('Sesión vencida: vuelve a entrar'); ui(); render(); }
 async function token(){
   if(!session) return null;
@@ -358,12 +392,13 @@ async function api(path, o = {}){
 }
 async function load(silent){
   try {
+    if(session && !isOwner()) await refreshPerms();
     [cats, prods] = await Promise.all([api('tienda_categorias?select=*&order=name.asc'), api('tienda_productos?select=*&order=updated_at.desc')]);
     prods = prods.map(p => ({...p, price:+p.price||0, qty:+p.qty||0, discount:+p.discount||0}));
     links = {};
-    if(session){ try { (await api('tienda_links?select=*')).forEach(x => links[x.id] = Array.isArray(x.items) ? x.items : []); } catch(e){ console.warn('tienda_links', e); } }
+    if(can('enlaces')){ try { (await api('tienda_links?select=*')).forEach(x => links[x.id] = Array.isArray(x.items) ? x.items : []); } catch(e){ console.warn('tienda_links', e); } }
     try { contacts = await api('tienda_contactos?select=*&order=created_at.asc'); } catch(e){ contacts = []; console.warn('tienda_contactos', e); }
-    orders = []; if(session){ try { orders = await api('tienda_pedidos?select=*&order=created_at.desc&limit=200'); } catch(e){ console.warn('tienda_pedidos', e); } } ordersBadge();
+    orders = []; if(can('pedidos')){ try { orders = await api('tienda_pedidos?select=*&order=created_at.desc&limit=200'); } catch(e){ console.warn('tienda_pedidos', e); } } ordersBadge();
     try { policies = await api('tienda_politicas?select=*&order=orden.asc,titulo.asc'); } catch(e){ policies = []; console.warn('tienda_politicas', e); }
     render();
   } catch(e){ if(!silent) toast('No se pudo cargar el catálogo (' + e.message + ')'); } finally { if(!loaded){ loaded = true; render(); } }
@@ -378,6 +413,12 @@ function ui(){
   const a = !!session;
   $('adminArea').hidden = !a; $('admBar').hidden = !a; $('logoutBtn').hidden = !a; $('loginBtn').hidden = a;
   $('loginBtn').textContent = cust ? '👤 ' + (cust.usuario || 'Mi cuenta') : 'Ingresar';
+  if(a){
+    const vis = {newProd:can('productos'), manCats:can('productos'), migImg:can('productos'), manWa:can('contactos'), manPol:can('politicas'),
+      manOrders:can('pedidos'), manFac:can('facturas') || can('pedidos'), manRoles:isOwner(), exportBtn:isOwner(), impBtn:isOwner()};
+    Object.keys(vis).forEach(id => { $(id).hidden = !vis[id]; });
+    $('admBar').textContent = isOwner() ? '🔒 Modo administrador · los enlaces privados solo los ves tú' : '🔒 Sesión de equipo · Rol: ' + (session.rolNombre || '—');
+  }
 }
 const catOf = id => cats.find(c => c.id === id);
 function render(){
@@ -418,9 +459,9 @@ function card(p, i){
     (onSale(p)?'<span class="badge">-'+Math.round(p.discount)+'%</span>':'')+(p.qty<=0?'<div class="sold">Agotado</div>':'')+'</div>'+
     '<div class="body">'+(c?'<span class="cat" style="background:'+esc(c.color)+'">'+esc(c.name)+'</span>':'')+
     '<h3 data-view="'+esc(p.id)+'">'+esc(p.name)+'</h3><div>'+priceHtml(p)+'</div>'+stockTxt(p)+(dl?'<span class="tag">'+dl+'</span>':'')+
-    (session&&(links[p.id]||[]).length?'<span class="stock" style="color:var(--accent)">🔗 '+links[p.id].length+' enlace'+(links[p.id].length>1?'s':'')+'</span>':'')+
+    (can('enlaces')&&(links[p.id]||[]).length?'<span class="stock" style="color:var(--accent)">🔗 '+links[p.id].length+' enlace'+(links[p.id].length>1?'s':'')+'</span>':'')+
     (p.qty>0?'<button class="add" data-add="'+esc(p.id)+'">'+(inCart?'✓ En tu pedido ('+inCart+')':'🛒 Agregar al pedido')+'</button>':'')+'</div>'+
-    (session?'<div class="acts"><button data-edit="'+esc(p.id)+'">Editar</button><button class="danger" data-del="'+esc(p.id)+'">Eliminar</button></div>':'')+'</div>';
+    (can('productos')?'<div class="acts"><button data-edit="'+esc(p.id)+'">Editar</button><button class="danger" data-del="'+esc(p.id)+'">Eliminar</button></div>':'')+'</div>';
 }
 function showDetail(id){
   const p = prods.find(x => x.id === id); if(!p) return; const c = catOf(p.cat_id);
@@ -433,7 +474,7 @@ function showDetail(id){
   $('detailBody').innerHTML += '<div class="dact">' + (p.qty > 0 ? '<button class="primary" data-add="'+esc(p.id)+'">🛒 Agregar al pedido</button>' : '') + '<button data-fav="'+esc(p.id)+'">' + (favs.has(p.id) ? '♥ En favoritos' : '♡ Favorito') + '</button></div>';
   const W = p.qty > 0 ? waContactsFor(p) : [];
   if(W.length) $('detailBody').innerHTML += '<details class="wa-box"><summary>💬 Ordenar por WhatsApp</summary><p class="wa-note">' + (isMobile ? '1. Toca un contacto y envía el mensaje.<br>2. Vuelve aquí y pulsa «Enviar con la foto»: elige ese mismo chat.' : '1. Toca un contacto: se copia la foto y se abre el chat.<br>2. En el chat pega la foto con Ctrl + V y envía.') + '</p>' + W.map(c => '<a class="wa" data-wacopy="'+esc(p.id)+'" href="'+esc(waLink(c,p))+'" target="_blank" rel="noopener noreferrer"><b>'+esc(c.name)+'</b><small>+'+esc(waPhone(c.phone))+'</small></a>').join('') + (p.img && navigator.canShare ? '<button class="wa-share" data-share="'+esc(p.id)+'">📷 Enviar con la foto (elige el chat en WhatsApp)</button>' : '') + (p.img ? '<button class="wa-share" data-dl="'+esc(p.id)+'">💾 Descargar foto</button>' : '') + '</details>';
-  if(session){
+  if(can('enlaces')){
     const L = links[p.id] || [];
     $('detailBody').innerHTML += '<div class="privbox"><label>🔒 Enlaces privados (solo administrador)</label>' +
       (L.length ? L.map(l => '<a class="lk" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">🔗 <span>'+esc(l.label||host(l.url))+'</span><small>'+esc(host(l.url))+'</small></a>').join('') : '<span style="color:var(--muted);font-size:.85rem">Este producto no tiene enlaces.</span>') + '</div>';
@@ -485,30 +526,11 @@ function setCust(j, rol){
   saveCust();
 }
 function custLogout(msg){ cust = null; try { localStorage.removeItem('csess'); } catch(e){} if(msg) toast(msg); ui(); cartUI(); }
-async function custToken(){
-  if(!cust) return null;
-  if(cust.exp - Date.now()/1000 < 60){
-    try {
-      const r = await fetch(AUTH + 'token?grant_type=refresh_token', {method:'POST', headers:authHeaders, body:JSON.stringify({refresh_token:cust.refresh})});
-      if(!r.ok) throw 0; setCust(await r.json(), cust.rol);
-    } catch(e){ custLogout('Sesión vencida: vuelve a entrar'); return null; }
-  }
-  return cust.token;
-}
-async function loadRole(){
-  if(!cust) return;
-  try {
-    const t = await custToken(); if(!t) return;
-    const r = await fetch(REST + 'tienda_roles?select=rol&email=eq.' + encodeURIComponent(cust.email), {headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + t}});
-    const rows = r.ok ? await r.json() : [];
-    cust.rol = (rows[0] || {}).rol || ''; saveCust(); ui();
-  } catch(e){}
-}
 async function custInit(){
   if(!cust) return;
   try {
     const r = await fetch(AUTH + 'token?grant_type=refresh_token', {method:'POST', headers:authHeaders, body:JSON.stringify({refresh_token:cust.refresh})});
-    if(r.ok){ setCust(await r.json(), cust.rol); ui(); cartUI(); loadRole(); } else if(r.status >= 400 && r.status < 500) custLogout();
+    if(r.ok){ setCust(await r.json(), cust.rol); ui(); cartUI(); } else if(r.status >= 400 && r.status < 500) custLogout();
   } catch(e){}
 }
 const buyer = () => cust ? {nombre:cust.usuario, telefono:cust.telefono, email:cust.email} : session ? {nombre:'Administrador', telefono:'', email:session.email} : null;
@@ -521,8 +543,7 @@ function setAuthMode(m){
   $('authMsg').textContent = m === 'up' ? 'Tu teléfono y correo se usan solo para atender tus pedidos. La contraseña debe tener al menos 8 caracteres.' : '';
 }
 function openAuth(m){ setAuthMode(m || 'in'); $('lPass').value = ''; $('rPass2').value = ''; $('loginDlg').showModal(); }
-const ROLE_NAMES = {facturas:'Puede ver facturas'};
-function openAcct(){ $('acctBody').innerHTML = '<b>Usuario:</b> ' + esc(cust.usuario || '—') + '<br><b>Correo:</b> ' + esc(cust.email) + '<br><b>Teléfono:</b> +' + esc(waPhone(cust.telefono)) + (cust.rol ? '<br><b>Rol:</b> ' + esc(ROLE_NAMES[cust.rol] || cust.rol) : ''); $('acctFac').hidden = cust.rol !== 'facturas'; $('acctDlg').showModal(); }
+function openAcct(){ $('acctBody').innerHTML = '<b>Usuario:</b> ' + esc(cust.usuario || '—') + '<br><b>Correo:</b> ' + esc(cust.email) + '<br><b>Teléfono:</b> +' + esc(waPhone(cust.telefono)); $('acctDlg').showModal(); }
 $('loginBtn').onclick = () => cust ? openAcct() : openAuth('in');
 $('authTabs').addEventListener('click', e => { const b = e.target.closest('[data-am]'); if(b) setAuthMode(b.dataset.am); });
 $('lCancel').onclick = () => $('loginDlg').close();
@@ -548,8 +569,13 @@ $('lGo').onclick = async () => {
       j = await r.json().catch(() => ({})); if(!r.ok){ toast(authErr(j)); return; }
     }
     $('loginDlg').close();
-    if(((j.user || {}).email || email).toLowerCase() === ADMIN_EMAIL.toLowerCase()){ saveSess(j); ui(); render(); toast('Sesión de administrador iniciada ✓'); load(true); }
-    else { setCust(j); loadRole(); ui(); cartUI(); toast('¡Bienvenido, ' + (cust.usuario || 'cliente') + '!'); }
+    const em = ((j.user || {}).email || email).toLowerCase(), md = (j.user || {}).user_metadata || {};
+    if(em === ADMIN_EMAIL.toLowerCase()){ saveSess(j, {owner:true, perms:['*'], rolNombre:'Administrador', nombre:'Administrador'}); ui(); render(); toast('Sesión de administrador iniciada ✓'); load(true); }
+    else {
+      let pr = {perms:[], nombre:''}; try { pr = await fetchPerms(j.access_token, em); } catch(e){}
+      if(pr.perms.length){ saveSess(j, {owner:false, perms:pr.perms, rolNombre:pr.nombre, nombre:md.usuario || 'Equipo', telefono:md.telefono || ''}); ui(); render(); toast('Sesión de equipo iniciada ✓'); load(true); }
+      else { setCust(j); ui(); cartUI(); toast('¡Bienvenido, ' + (cust.usuario || 'cliente') + '!'); }
+    }
   } catch(e){ toast('Error de conexión'); }
   finally { btn.disabled = false; }
 };
@@ -563,6 +589,7 @@ function openProd(id){
   $('pName').value = p?p.name:''; $('pPrice').value = p?p.price:''; $('pQty').value = p?p.qty:'';
   $('pCat').value = p&&p.cat_id?p.cat_id:''; $('pDisc').value = p&&p.discount?p.discount:''; $('pEnd').value = p&&p.offer_end?p.offer_end:'';
   $('pDesc').value = p?(p.descr||''):''; $('pFile').value=''; thumb(editImg);
+  document.querySelector('#prodDlg .privbox').hidden = !can('enlaces');
   editWa = p && Array.isArray(p.wa_ids) ? [...p.wa_ids] : null; waChecks();
   editLinks = p ? JSON.parse(JSON.stringify(links[p.id]||[])) : []; linkRows(); $('prodDlg').showModal();
 }
@@ -582,7 +609,7 @@ $('pSave').onclick = async () => {
   if(await save(async () => {
     if((row.img||'').startsWith('data:')) row.img = await uploadImg(row.img, row.id);
     await api('tienda_productos', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'});
-    await api('tienda_links', {method:'POST', body:{id:row.id, items:clean, updated_at:new Date().toISOString()}, prefer:'resolution=merge-duplicates,return=minimal'});
+    if(can('enlaces')) await api('tienda_links', {method:'POST', body:{id:row.id, items:clean, updated_at:new Date().toISOString()}, prefer:'resolution=merge-duplicates,return=minimal'});
   })){ if(orig && orig !== row.img) delImg(orig); $('prodDlg').close(); }
 };
 
@@ -614,8 +641,8 @@ $('exportBtn').onclick = async () => {
   }
   let facturas = [];
   try { facturas = await api('tienda_facturas?select=*&order=numero.asc'); } catch(e){ console.warn('facturas', e); }
-  let roles = []; try { roles = await api('tienda_roles?select=*'); } catch(e){ console.warn('roles', e); }
-  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, politicas:policies, roles, pedidos:orders, facturas};
+  let roles = [], rolesDef = []; try { roles = await api('tienda_roles?select=*'); rolesDef = await api('tienda_roles_def?select=*'); } catch(e){ console.warn('roles', e); }
+  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, politicas:policies, roles, rolesDef, pedidos:orders, facturas};
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
   a.download = 'respaldo-tienda-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
@@ -650,6 +677,7 @@ $('impFile').addEventListener('change', async e => {
     await upsertAll('tienda_links', lk);
     await upsertAll('tienda_contactos', con);
     await upsertAll('tienda_politicas', d.politicas || []);
+    await upsertAll('tienda_roles_def', d.rolesDef || []);
     await upsertAll('tienda_roles', d.roles || []);
     await upsertAll('tienda_pedidos', ped);
   } catch(err){ console.error(err); toast('Falló la restauración (' + err.message + ')'); await load(true); return; }
@@ -866,7 +894,7 @@ $('ordersDlg').addEventListener('click', async e => {
     curOrder = orders.find(o => o.id === cf.dataset.oconf); if(!curOrder) return;
     const parts = (curOrder.cliente || '').trim().split(/\s+/);
     $('fNom').value = parts[0] || ''; $('fApe').value = parts.slice(1).join(' '); $('fTel').value = curOrder.telefono || '';
-    $('fFecha').value = localToday(); $('fNit').value = 'CF'; $('fDir').value = ''; $('fNota').value = ''; $('fStock').checked = true;
+    $('fFecha').value = localToday(); $('fNit').value = 'CF'; $('fDir').value = ''; $('fNota').value = ''; $('fStock').checked = can('productos'); $('fStock').closest('label').hidden = !can('productos');
     $('invFormDlg').showModal();
   }
   if(ca && confirm('¿Cancelar este pedido?')){ if(await save(() => api('tienda_pedidos?id=eq.'+encodeURIComponent(ca.dataset.ocan), {method:'PATCH', body:{status:'cancelado'}, prefer:'return=minimal'}), 'Pedido cancelado')) renderOrders(); }
@@ -881,7 +909,7 @@ $('fGo').onclick = async () => {
   try {
     const f = await insertRep('tienda_facturas', {pedido_id:o.id, fecha:$('fFecha').value || localToday(), nombre, apellido, telefono:$('fTel').value.trim(), nit:$('fNit').value.trim() || 'CF', direccion:$('fDir').value.trim(), nota:$('fNota').value.trim(), items:o.items, total:o.total});
     await api('tienda_pedidos?id=eq.'+encodeURIComponent(o.id), {method:'PATCH', body:{status:'confirmado', factura_id:f.numero}, prefer:'return=minimal'});
-    if($('fStock').checked){
+    if($('fStock').checked && can('productos')){
       for(const it of o.items){ const p = prods.find(x => x.id === it.id); if(p) await api('tienda_productos?id=eq.'+encodeURIComponent(p.id), {method:'PATCH', body:{qty:Math.max(0, p.qty - it.qty)}, prefer:'return=minimal'}); }
     }
     $('invFormDlg').close(); await load(true); renderOrders(); showInvoice(f); toast('Compra confirmada ✓');
@@ -941,12 +969,7 @@ $('polTpl').onclick = async () => {
 };
 
 let facList = [], rolesList = [];
-async function facGet(path){
-  if(session) return api(path);
-  const t = await custToken(); if(!t) throw new Error('401');
-  const r = await fetch(REST + path, {headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + t}});
-  if(!r.ok) throw new Error(r.status); return r.json();
-}
+const facGet = path => api(path);
 function facRender(){
   const q = $('facQ').value.trim().toLowerCase();
   const list = facList.filter(f => !q || (String(f.numero) + ' ' + f.nombre + ' ' + f.apellido + ' ' + (f.telefono || '')).toLowerCase().includes(q));
@@ -957,23 +980,77 @@ async function openFac(){
   $('facQ').value = ''; facRender(); $('facDlg').showModal();
 }
 $('manFac').onclick = openFac;
-$('acctFac').onclick = () => { $('acctDlg').close(); openFac(); };
 $('facQ').addEventListener('input', facRender);
 $('facClose').onclick = () => $('facDlg').close();
 $('facList').addEventListener('click', e => { const b = e.target.closest('[data-fv]'); if(b){ const f = facList.find(x => String(x.numero) === b.dataset.fv); if(f) showInvoice(f); } });
 
+const PERMS = [
+  {k:'productos', n:'Productos y categorías', d:'Agregar, editar y eliminar productos, categorías, fotos y descuentos'},
+  {k:'enlaces', n:'Enlaces privados', d:'Ver y editar los enlaces privados de cada producto'},
+  {k:'contactos', n:'Contactos de WhatsApp', d:'Crear y editar los números de contacto'},
+  {k:'politicas', n:'Políticas', d:'Crear y editar las políticas de la tienda'},
+  {k:'pedidos', n:'Pedidos y facturación', d:'Ver pedidos, confirmar compras y generar facturas'},
+  {k:'facturas', n:'Ver facturas', d:'Ver las facturas (solo lectura)'}
+];
+const permName = k => (PERMS.find(p => p.k === k) || {n:k}).n;
+let roleDefs = [], editRole = null;
+const roleName = id => (roleDefs.find(r => r.id === id) || {nombre:id}).nombre;
 function rolesRender(){
-  $('rolList').innerHTML = rolesList.length ? rolesList.map(r => '<div class="crow"><span><b>'+esc(r.email)+'</b> · '+esc(ROLE_NAMES[r.rol] || r.rol)+'</span><button class="danger" data-rd="'+esc(r.email)+'">Quitar</button></div>').join('') : '<p style="color:var(--muted)">Aún no hay personas con roles.</p>';
+  $('roleDefs').innerHTML = roleDefs.length ? roleDefs.map(d => {
+    const n = rolesList.filter(r => r.rol === d.id).length;
+    return '<div class="ord"><div class="oh"><b>'+esc(d.nombre)+'</b><span style="color:var(--muted);font-size:.8rem">'+n+' persona'+(n===1?'':'s')+'</span></div>'+
+      (d.descripcion ? '<div style="color:var(--muted);font-size:.85rem">'+esc(d.descripcion)+'</div>' : '')+
+      '<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap">'+((d.permisos||[]).map(k => '<span class="st" style="background:var(--accent)">'+esc(permName(k))+'</span>').join('') || '<small style="color:var(--muted)">Sin funciones</small>')+'</div>'+
+      '<div class="oa"><button data-re="'+esc(d.id)+'">Editar</button><button class="danger" data-rx="'+esc(d.id)+'">Eliminar</button></div></div>';
+  }).join('') : '<p style="color:var(--muted)">Aún no hay roles. Crea el primero con «+ Nuevo rol».</p>';
+  $('rolList').innerHTML = rolesList.length ? rolesList.map(r => '<div class="crow"><span><b>'+esc(r.email)+'</b> · '+esc(roleName(r.rol))+'</span><button class="danger" data-rd="'+esc(r.email)+'">Quitar</button></div>').join('') : '<p style="color:var(--muted)">Aún no hay personas con roles.</p>';
+  $('rolSel').innerHTML = roleDefs.map(d => '<option value="'+esc(d.id)+'">'+esc(d.nombre)+'</option>').join('');
 }
-async function rolesLoad(){ try { rolesList = await api('tienda_roles?select=*&order=created_at.asc'); } catch(e){ rolesList = []; toast('No se pudieron cargar los roles (¿ejecutaste el SQL?)'); } rolesRender(); }
+async function rolesLoad(){
+  try { roleDefs = await api('tienda_roles_def?select=*&order=created_at.asc'); rolesList = await api('tienda_roles?select=*&order=created_at.asc'); }
+  catch(e){ roleDefs = []; rolesList = []; toast('No se pudieron cargar los roles (¿ejecutaste el SQL?)'); }
+  rolesRender();
+}
 $('manRoles').onclick = async () => { await rolesLoad(); $('rolesDlg').showModal(); };
 $('rolClose').onclick = () => $('rolesDlg').close();
-$('rolAdd').onclick = async () => {
-  const email = $('rolEmail').value.trim().toLowerCase();
-  if(!/^\S+@\S+\.\S+$/.test(email)){ toast('Escribe un correo válido'); return; }
-  if(email === ADMIN_EMAIL.toLowerCase()){ toast('Ese es tu correo de administrador'); return; }
-  try { await api('tienda_roles', {method:'POST', body:{email, rol:$('rolSel').value}, prefer:'resolution=merge-duplicates,return=minimal'}); $('rolEmail').value = ''; toast('Rol asignado ✓'); await rolesLoad(); }
+$('rolTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-rt]'); if(!b) return;
+  $('rolTabs').querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x === b));
+  $('rolPaneRoles').hidden = b.dataset.rt !== 'roles'; $('rolPanePeople').hidden = b.dataset.rt !== 'people';
+});
+function openRoleForm(d){
+  editRole = d || null; $('rfT').textContent = d ? 'Editar rol' : 'Nuevo rol';
+  $('rfName').value = d ? d.nombre : ''; $('rfDesc').value = d ? (d.descripcion || '') : '';
+  $('rfPerms').innerHTML = PERMS.map(p => '<label class="pk"><input type="checkbox" value="'+p.k+'" '+(d && (d.permisos||[]).includes(p.k) ? 'checked' : '')+'><span><b>'+esc(p.n)+'</b><small>'+esc(p.d)+'</small></span></label>').join('');
+  $('roleFormDlg').showModal();
+}
+$('roleNew').onclick = () => openRoleForm(null);
+$('rfCancel').onclick = () => $('roleFormDlg').close();
+$('rfSave').onclick = async () => {
+  const nombre = $('rfName').value.trim(); if(!nombre){ toast('Escribe un nombre para el rol'); return; }
+  const permisos = [...$('rfPerms').querySelectorAll('input:checked')].map(i => i.value);
+  if(!permisos.length){ toast('Marca al menos una función'); return; }
+  const row = {id: editRole ? editRole.id : Date.now().toString(36) + Math.random().toString(36).slice(2,5), nombre, descripcion:$('rfDesc').value.trim(), permisos};
+  try { await api('tienda_roles_def', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'}); $('roleFormDlg').close(); toast('Rol guardado ✓'); await rolesLoad(); }
   catch(e){ toast('No se pudo guardar el rol (' + e.message + ')'); }
+};
+$('roleDefs').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-re]'), de = e.target.closest('[data-rx]');
+  if(ed) openRoleForm(roleDefs.find(x => x.id === ed.dataset.re));
+  if(de){
+    const id = de.dataset.rx, n = rolesList.filter(r => r.rol === id).length;
+    if(!confirm('¿Eliminar el rol «' + roleName(id) + '»?' + (n ? '\nSe quitará el acceso a ' + n + ' persona(s).' : ''))) return;
+    try { await api('tienda_roles?rol=eq.' + encodeURIComponent(id), {method:'DELETE'}); await api('tienda_roles_def?id=eq.' + encodeURIComponent(id), {method:'DELETE'}); toast('Rol eliminado'); await rolesLoad(); }
+    catch(err){ toast('No se pudo eliminar el rol'); }
+  }
+});
+$('rolAdd').onclick = async () => {
+  const email = $('rolEmail').value.trim().toLowerCase(), rol = $('rolSel').value;
+  if(!/^\S+@\S+\.\S+$/.test(email)){ toast('Escribe un correo válido'); return; }
+  if(!rol){ toast('Primero crea un rol'); return; }
+  if(email === ADMIN_EMAIL.toLowerCase()){ toast('Ese es tu correo de administrador'); return; }
+  try { await api('tienda_roles', {method:'POST', body:{email, rol}, prefer:'resolution=merge-duplicates,return=minimal'}); $('rolEmail').value = ''; toast('Rol asignado ✓'); await rolesLoad(); }
+  catch(e){ toast('No se pudo asignar el rol (' + e.message + ')'); }
 };
 $('rolList').addEventListener('click', async e => {
   const b = e.target.closest('[data-rd]');
