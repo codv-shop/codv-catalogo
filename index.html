@@ -156,22 +156,82 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 #foot b{color:var(--text)}.fl{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:center;margin:12px 0}.fl a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--muted)}.fl a:hover{color:var(--accent)}
 #polBody details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--bg)}
 #polBody summary{cursor:pointer;font-weight:700}.pc{white-space:pre-wrap;color:var(--muted);margin:10px 0;line-height:1.6}
-.pk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);color:var(--text);font-size:.92rem;cursor:pointer}.pk input{width:auto;margin-top:4px}.pk small{display:block;color:var(--muted);font-size:.8rem}
+
+/* ===== Diseño CODV SHOP ===== */
+:root{--bg:#f4f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e3e8f1;--accent:#2f5bea;--accent-t:#fff;--cta:#f97316;--r:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e1a;--card:#121829;--text:#e8ecf6;--muted:#8c97b0;--line:#222b42;--accent:#6c8cff;--accent-t:#0a0e1a;--cta:#fb923c}}
+:root[data-theme="dark"]{--bg:#0a0e1a;--card:#121829;--text:#e8ecf6;--muted:#8c97b0;--line:#222b42;--accent:#6c8cff;--accent-t:#0a0e1a;--cta:#fb923c;color-scheme:dark}
+.topbar{background:#0b1437;color:#c7d2ff;text-align:center;font-size:.78rem;padding:7px 12px;letter-spacing:.02em}
+header{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.bar{max-width:1200px;gap:12px 16px}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text)}
+.search{flex:1;min-width:220px;max-width:560px;order:0}
+.search input{max-width:none;border-radius:99px;padding:11px 18px 11px 42px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 15px center}
+.acts2{display:flex;gap:8px;align-items:center;margin-left:auto}
+.ib{background:var(--bg)}#cartBtn{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:700}
+@media(max-width:720px){.brand{order:0}.acts2{order:1}.search{order:2;flex-basis:100%;max-width:none}}
+.hero{padding:0;text-align:left;color:#fff;overflow:hidden;animation:none;background:radial-gradient(900px 420px at 88% -10%,rgba(124,152,255,.5),transparent 60%),linear-gradient(135deg,#0b1437,#1a2f86 60%,#2f5bea)}
+.hero::before,.hero::after{display:none}
+.hero-in{max-width:1200px;margin:0 auto;padding:58px 18px 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.kicker{display:inline-block;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.5rem);line-height:1.04;margin:0 0 12px;letter-spacing:-.04em;font-weight:800}
+.hero p{font-size:1.08rem;opacity:.92;max-width:520px;margin:0}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .cta{margin:0}.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:13px 24px;font-weight:700}
+.hero-art{position:relative;height:260px}
+.hc{position:absolute;width:118px;height:118px;border-radius:28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:3.1rem;animation:floaty 6s ease-in-out infinite}
+.c1{left:6%;top:12%}.c2{right:6%;top:0;animation-delay:-2s}.c3{left:34%;bottom:0;animation-delay:-4s}
+@keyframes floaty{50%{transform:translateY(-14px)}}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:38px 18px 48px}.hero-art{display:none}}
+.bn{max-width:1200px;margin:-28px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:2}
+.bn>div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 26px rgba(15,23,42,.1)}
+.bn i{font-style:normal;font-size:1.6rem}.bn b{display:block;font-size:.88rem}.bn span{font-size:.76rem;color:var(--muted)}
+@media(max-width:760px){.bn{grid-template-columns:repeat(2,1fr);margin-top:-20px}}
+.wrap{padding-top:28px}
+.chip{background:var(--card);font-weight:600}.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-t);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+.card{border-radius:var(--r);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.rv.in:hover{box-shadow:0 18px 40px rgba(15,23,42,.15)}
+.pic{background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--accent) 9%,var(--bg)))}
+.body{padding:14px 16px 16px;gap:6px}.body h3{font-size:.98rem;font-weight:700;line-height:1.3}
+.price{font-size:1.2rem;font-weight:800}
+.add{background:var(--accent);color:var(--accent-t);border-radius:12px;padding:11px}.add:hover{background:var(--accent);color:var(--accent-t);filter:brightness(1.1)}
+dialog{border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}#detail{width:min(620px,96vw)}
+.drawer{width:min(460px,100vw)}.dscroll{flex:1;overflow:auto;padding:4px 18px 18px}#cartBody{flex:none;padding:0}
+.ck-sec{margin-top:18px}.ck-sec h3{margin:0 0 8px;font-size:.95rem}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;color:var(--text);font-size:.9rem}
+.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.opt input{width:auto;margin-top:3px}
+.opt small{display:block;color:var(--muted);font-size:.78rem}.pinfo{font-size:.84rem;color:var(--muted);padding:4px 4px 0;white-space:pre-wrap}
+#foot{background:#0b1437;color:#b9c4ee;border:0;margin-top:40px}#foot b{color:#fff;font-size:1.1rem}#foot .fl a{color:#fff;border-color:rgba(255,255,255,.4)}
+@media(min-width:900px){.fab{display:none!important}}
 </style>
 </head>
 <body>
+<div class="topbar">✨ Compra fácil · Pedidos por WhatsApp · Atención rápida</div>
 <header><div class="bar">
-  <div class="brand" id="brand">CODV SHOP 💼</div>
-  <input id="q" type="search" placeholder="Buscar productos…">
-  <button class="ib" id="favBtn" title="Mis favoritos">♡ <span id="favN">0</span></button>
-  <button class="ib" id="themeBtn" title="Cambiar tema">🌓</button>
-  <button id="loginBtn">Administrador</button>
-  <button id="logoutBtn" hidden>Salir</button>
+  <div class="brand" id="brand"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscar productos…"></div>
+  <div class="acts2">
+    <button class="ib" id="favBtn" title="Mis favoritos">♡ <span id="favN">0</span></button>
+    <button class="ib" id="themeBtn" title="Cambiar tema">🌓</button>
+    <button class="ib" id="cartBtn" title="Mi pedido">🛒 <span id="cartN">0</span></button>
+    <button id="loginBtn">Administrador</button>
+    <button id="logoutBtn" hidden>Salir</button>
+  </div>
 </div></header>
 <div class="adminmode" id="admBar" hidden>🔒 Modo administrador · los enlaces privados solo los ves tú</div>
-<div class="hero"><h1 id="heroT"></h1><p id="heroS"></p><button class="cta" id="ctaBtn">Ver productos ↓</button>
-  <div class="trust"><span>💬 Pedidos por WhatsApp</span><span>⚡ Atención rápida</span><span>✅ Productos seleccionados</span></div>
-  <div class="hstats"><span id="heroN"></span> · <span id="heroO"></span></div></div>
+<section class="hero"><div class="hero-in">
+  <div><span class="kicker">Bienvenido</span><h1 id="heroT"></h1><p id="heroS"></p>
+    <div class="hero-cta"><button class="cta" id="ctaBtn">Ver productos</button><button class="ghost" id="ctaOffers">🔥 Ver ofertas</button></div>
+    <div class="hstats"><span id="heroN"></span> · <span id="heroO"></span></div></div>
+  <div class="hero-art" aria-hidden="true"><div class="hc c1">🎧</div><div class="hc c2">🛍️</div><div class="hc c3">🎁</div></div>
+</div></section>
+<div class="bn">
+  <div><i>💬</i><p style="margin:0"><b>Pedido por WhatsApp</b><span>Atención directa</span></p></div>
+  <div><i>🚚</i><p style="margin:0"><b>Retiro o envío</b><span>Tú eliges</span></p></div>
+  <div><i>💳</i><p style="margin:0"><b>Pagos flexibles</b><span>Efectivo o transferencia</span></p></div>
+  <div><i>✅</i><p style="margin:0"><b>Productos seleccionados</b><span>Calidad que puedes ver</span></p></div>
+</div>
 
 <div class="wrap">
   <div id="adminArea" hidden>
@@ -189,8 +249,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
       <button id="migImg">🖼️ Migrar imágenes a Storage</button>
       <button class="primary" id="manOrders">📋 Pedidos <span class="pill" id="ordN"></span></button>
       <button id="manPol">📜 Políticas</button>
-      <button id="manFac">🧾 Facturas</button>
-      <button id="manRoles">👥 Roles</button>
+      <button id="manPay">💳 Métodos de pago</button>
       <button id="exportBtn">Exportar respaldo</button>
       <button id="impBtn">Importar respaldo</button><input id="impFile" type="file" accept="application/json" hidden>
     </div>
@@ -213,16 +272,9 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 <dialog id="detail"><div id="detailBody"></div><div class="row"><button id="detailClose">Cerrar</button></div></dialog>
 
 <dialog id="loginDlg">
-  <div class="chips" id="authTabs"><button class="chip on" data-am="in">Ingresar</button><button class="chip" data-am="up">Crear cuenta</button></div>
-  <h2 id="authT">Ingresar</h2>
-  <div class="f">
-    <div class="full" id="rUserW" hidden><label for="rUser">Nombre de usuario</label><input id="rUser" autocomplete="username" maxlength="20"></div>
-    <div class="full"><label for="lEmail">Correo</label><input id="lEmail" type="email" autocomplete="email"></div>
-    <div class="full" id="rPhoneW" hidden><label for="rPhone">Número de teléfono</label><input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="5555 1234"></div>
-    <div class="full"><label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password"></div>
-    <div class="full" id="rPass2W" hidden><label for="rPass2">Repite la contraseña</label><input id="rPass2" type="password" autocomplete="new-password"></div>
-  </div>
-  <div id="authMsg" style="font-size:.82rem;color:var(--muted);margin-top:10px"></div>
+  <h2>Acceso de administrador</h2>
+  <div class="f"><div class="full"><label for="lEmail">Correo</label><input id="lEmail" type="email" autocomplete="username"></div>
+  <div class="full"><label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password"></div></div>
   <div class="row"><button id="lCancel">Cancelar</button><button class="primary" id="lGo">Entrar</button></div>
 </dialog>
 
@@ -270,8 +322,21 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 </dialog>
 <button class="fab" id="fab" aria-label="Ver mi pedido">🛒<b id="fabN">0</b></button>
 <div class="ov" id="ov"></div>
-<aside class="drawer" id="cart"><div class="dh"><h2>🛒 Mi pedido</h2><button id="cartClear" style="margin-right:8px">Vaciar</button><button id="cartClose">✕</button></div>
-  <div id="cartBody"></div><div class="df"><div class="tot"><span>Total</span><span id="cartTotal">Q 0.00</span></div><div id="cBuyer" style="font-size:.88rem;margin-bottom:10px"></div>
+<aside class="drawer" id="cart">
+  <div class="dh"><h2>🛒 Mi pedido</h2><button id="cartClear" style="margin-right:8px">Vaciar</button><button id="cartClose">✕</button></div>
+  <div class="dscroll">
+    <div id="cartBody"></div>
+    <div id="ckBox" hidden>
+      <div class="ck-sec"><h3>Tus datos (opcional)</h3><div class="f" style="grid-template-columns:1fr 1fr"><input id="cName" placeholder="Tu nombre" autocomplete="name"><input id="cPhone" placeholder="Tu teléfono" inputmode="tel" autocomplete="tel"></div></div>
+      <div class="ck-sec"><h3>1 · Entrega</h3>
+        <label class="opt"><input type="radio" name="ent" value="retiro" checked><span><b>Retiro en tienda</b><small>Coordinas el punto y la hora por WhatsApp</small></span></label>
+        <label class="opt"><input type="radio" name="ent" value="domicilio"><span><b>Envío a domicilio</b><small>El costo y el tiempo se acuerdan por WhatsApp</small></span></label>
+        <textarea id="ckDir" hidden placeholder="Dirección y referencias para la entrega" style="min-height:70px"></textarea></div>
+      <div class="ck-sec"><h3>2 · Forma de pago</h3><div id="ckPagos"></div><div id="ckPagoInfo" class="pinfo"></div></div>
+      <div class="ck-sec"><h3>3 · Nota (opcional)</h3><input id="ckNota" placeholder="Algo que debamos saber"></div>
+    </div>
+  </div>
+  <div class="df"><div class="tot"><span>Total</span><span id="cartTotal">Q 0.00</span></div>
     <label id="cAcc" hidden style="display:flex;gap:8px;align-items:flex-start;font-size:.82rem;color:var(--text);margin-bottom:10px"><input type="checkbox" id="cAccept" style="width:auto;margin-top:3px"><span>Acepto las <a href="#" data-pol="">políticas de la tienda</a></span></label>
     <div id="cartSend"></div></div></aside>
 <dialog id="ordersDlg" style="width:min(720px,96vw)"><h2>📋 Pedidos de clientes</h2><div class="chips" id="ordTabs"></div><div id="ordList"></div><div class="row"><button id="ordClose">Cerrar</button></div></dialog>
@@ -296,29 +361,16 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
   <div><label for="polO">Orden</label><input id="polO" type="number" step="1"></div>
   <div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="polV" style="width:auto"> Visible en la tienda</label></div></div>
   <div class="row"><button id="polFCancel">Cancelar</button><button class="primary" id="polFSave">Guardar</button></div></dialog>
-<dialog id="acctDlg"><h2>👤 Mi cuenta</h2><div id="acctBody" style="line-height:1.8"></div><div class="row"><button class="danger" id="acctOut">Cerrar sesión</button><button class="primary" id="acctClose">Cerrar</button></div></dialog>
-<dialog id="facDlg" style="width:min(680px,96vw)"><h2>🧾 Facturas</h2>
-  <input id="facQ" type="search" placeholder="Buscar por número, nombre o teléfono…" style="margin-bottom:10px">
-  <div id="facList"></div><div class="row"><button id="facClose">Cerrar</button></div></dialog>
-<dialog id="rolesDlg" style="width:min(720px,96vw)"><h2>👥 Roles y permisos</h2>
-  <p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Tú, como administrador, puedes todo. Crea roles con las funciones que quieras y asígnalos a otras personas. Los clientes nunca tienen permisos.</p>
-  <div class="chips" id="rolTabs"><button class="chip on" data-rt="roles">Roles</button><button class="chip" data-rt="people">Personas</button></div>
-  <div id="rolPaneRoles"><div class="adminbar"><button class="primary" id="roleNew">+ Nuevo rol</button></div><div id="roleDefs"></div></div>
-  <div id="rolPanePeople" hidden>
-    <div id="rolList"></div>
-    <div class="f" style="margin-top:14px;grid-template-columns:1fr 1fr;align-items:end">
-      <div><label for="rolEmail">Correo de la persona</label><input id="rolEmail" type="email" placeholder="persona@correo.com"></div>
-      <div><label for="rolSel">Rol</label><select id="rolSel"></select></div>
-      <button class="primary full" id="rolAdd">Asignar rol</button>
-    </div>
-    <p style="color:var(--muted);font-size:.8rem;margin:12px 0 0">⚠️ Asigna el rol <b>solo después</b> de que la persona haya creado su cuenta en la tienda. Si no, otra persona podría registrarse con ese correo antes y recibir el permiso.</p>
-  </div>
-  <div class="row"><button id="rolClose">Cerrar</button></div></dialog>
-<dialog id="roleFormDlg" style="width:min(560px,96vw)"><h2 id="rfT">Nuevo rol</h2>
-  <div class="f"><div class="full"><label for="rfName">Nombre del rol</label><input id="rfName" placeholder="Ej. Vendedor"></div>
-  <div class="full"><label for="rfDesc">Descripción (opcional)</label><input id="rfDesc"></div>
-  <div class="full"><label>Funciones que puede hacer</label><div id="rfPerms"></div></div></div>
-  <div class="row"><button id="rfCancel">Cancelar</button><button class="primary" id="rfSave">Guardar rol</button></div></dialog>
+<dialog id="payAdmDlg" style="width:min(680px,96vw)"><h2>💳 Métodos de pago</h2>
+  <p style="color:var(--muted);font-size:.85rem;margin:0 0 10px">Los activos aparecen en el carrito. Puedes poner aquí los datos de tu cuenta bancaria. Los clientes los verán al elegir ese método.</p>
+  <div class="adminbar"><button class="primary" id="payNew">+ Nuevo método</button><button id="payTpl">Cargar ejemplos</button></div>
+  <div id="payList"></div><div class="row"><button id="payAdmClose">Cerrar</button></div></dialog>
+<dialog id="payFormDlg"><h2 id="payFT">Método de pago</h2>
+  <div class="f"><div class="full"><label for="payN">Nombre</label><input id="payN" placeholder="Ej. Transferencia bancaria"></div>
+  <div class="full"><label for="payI">Instrucciones para el cliente</label><textarea id="payI" style="min-height:130px" placeholder="Banco, número de cuenta, nombre, a dónde enviar el comprobante…"></textarea></div>
+  <div><label for="payO">Orden</label><input id="payO" type="number" step="1"></div>
+  <div style="display:flex;align-items:end"><label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="payA" style="width:auto"> Activo (visible en el carrito)</label></div></div>
+  <div class="row"><button id="payFCancel">Cancelar</button><button class="primary" id="payFSave">Guardar</button></div></dialog>
 <div class="toast" id="toast"></div>
 
 <div id="printArea"></div>
@@ -327,7 +379,7 @@ button.primary{background:linear-gradient(135deg,var(--accent),#a855f7);border:0
 const SUPABASE_URL = 'https://qkoswkwdeckjfvvswngs.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_WhuSfN5UpTYaa4nKiiT_aQ_qBCtAYMc';
 const STORE_NAME = 'CODV SHOP 💼';
-const STORE_TAGLINE = 'Los mejores productos, al mejor precio';
+const STORE_TAGLINE = 'Compra fácil y rápido, con atención directa por WhatsApp';
 const ADMIN_EMAIL = 'esteban2010chavarria@gmail.com';
 const INVOICE_NOTE = 'Documento informativo. No sustituye una factura fiscal (FEL).';
 // ===========================
@@ -335,8 +387,7 @@ const $ = id => document.getElementById(id);
 const REST = SUPABASE_URL + '/rest/v1/', AUTH = SUPABASE_URL + '/auth/v1/';
 let loaded = false, favOnly = false, favs = new Set(), cart = {}, cats = [], prods = [], links = {}, editLinks = [], contacts = [], editWa = null, session = null, editId = null, editImg = '', curCat = '';
 try { session = JSON.parse(localStorage.getItem('sess') || 'null'); } catch (e) {}
-let cust = null; try { cust = JSON.parse(localStorage.getItem('csess') || 'null'); } catch (e) {}
-$('brand').textContent = STORE_NAME; $('heroT').textContent = STORE_NAME; $('heroS').textContent = STORE_TAGLINE; document.title = STORE_NAME.replace(/^\S+\s/, '');
+$('brand').textContent = STORE_NAME; $('heroT').textContent = STORE_NAME; $('heroS').textContent = STORE_TAGLINE; document.title = STORE_NAME;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => Number(n || 0).toLocaleString('es-GT', {style:'currency', currency:'GTQ'});
@@ -346,31 +397,7 @@ const fprice = p => onSale(p) ? p.price * (1 - p.discount / 100) : p.price;
 let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2200); }
 
 /* ---------- sesión ---------- */
-function saveSess(j, extra){
-  const prev = session || {};
-  session = {...prev, token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + j.expires_in, email:(j.user && j.user.email) || prev.email || ''};
-  if(extra) Object.assign(session, extra);
-  try { localStorage.setItem('sess', JSON.stringify(session)); } catch(e){}
-}
-function isOwner(){ return !!session && (session.owner || String(session.email).toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
-function can(p){ return isOwner() || (!!session && (session.perms || []).includes(p)); }
-async function fetchPerms(tok, email){
-  const h = {apikey:SUPABASE_KEY, Authorization:'Bearer ' + tok};
-  const r = await fetch(REST + 'tienda_roles?select=rol&email=eq.' + encodeURIComponent(email), {headers:h});
-  const rows = r.ok ? await r.json() : [];
-  if(!rows[0]) return {perms:[], nombre:''};
-  const d = await (await fetch(REST + 'tienda_roles_def?select=*&id=eq.' + encodeURIComponent(rows[0].rol), {headers:h})).json();
-  const def = (d && d[0]) || {};
-  return {perms:Array.isArray(def.permisos) ? def.permisos : [], nombre:def.nombre || ''};
-}
-async function refreshPerms(){
-  try {
-    const t = await token(); if(!t) return;
-    const pr = await fetchPerms(t, session.email);
-    if(!pr.perms.length){ logout(); toast('Tu acceso de equipo fue retirado'); return; }
-    session.perms = pr.perms; session.rolNombre = pr.nombre; localStorage.setItem('sess', JSON.stringify(session)); ui();
-  } catch(e){}
-}
+function saveSess(j){ session = {token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + j.expires_in, email:(j.user&&j.user.email)||(session&&session.email)||''}; try{localStorage.setItem('sess',JSON.stringify(session))}catch(e){} }
 function logout(expired){ session = null; links = {}; orders = []; policies = policies.filter(p => p.visible); try{localStorage.removeItem('sess')}catch(e){} if(expired) toast('Sesión vencida: vuelve a entrar'); ui(); render(); }
 async function token(){
   if(!session) return null;
@@ -392,14 +419,14 @@ async function api(path, o = {}){
 }
 async function load(silent){
   try {
-    if(session && !isOwner()) await refreshPerms();
     [cats, prods] = await Promise.all([api('tienda_categorias?select=*&order=name.asc'), api('tienda_productos?select=*&order=updated_at.desc')]);
     prods = prods.map(p => ({...p, price:+p.price||0, qty:+p.qty||0, discount:+p.discount||0}));
     links = {};
-    if(can('enlaces')){ try { (await api('tienda_links?select=*')).forEach(x => links[x.id] = Array.isArray(x.items) ? x.items : []); } catch(e){ console.warn('tienda_links', e); } }
+    if(session){ try { (await api('tienda_links?select=*')).forEach(x => links[x.id] = Array.isArray(x.items) ? x.items : []); } catch(e){ console.warn('tienda_links', e); } }
     try { contacts = await api('tienda_contactos?select=*&order=created_at.asc'); } catch(e){ contacts = []; console.warn('tienda_contactos', e); }
-    orders = []; if(can('pedidos')){ try { orders = await api('tienda_pedidos?select=*&order=created_at.desc&limit=200'); } catch(e){ console.warn('tienda_pedidos', e); } } ordersBadge();
+    orders = []; if(session){ try { orders = await api('tienda_pedidos?select=*&order=created_at.desc&limit=200'); } catch(e){ console.warn('tienda_pedidos', e); } } ordersBadge();
     try { policies = await api('tienda_politicas?select=*&order=orden.asc,titulo.asc'); } catch(e){ policies = []; console.warn('tienda_politicas', e); }
+    try { pagos = await api('tienda_pagos?select=*&order=orden.asc,nombre.asc'); } catch(e){ pagos = []; console.warn('tienda_pagos', e); }
     render();
   } catch(e){ if(!silent) toast('No se pudo cargar el catálogo (' + e.message + ')'); } finally { if(!loaded){ loaded = true; render(); } }
 }
@@ -412,13 +439,6 @@ async function save(fn, okMsg){
 function ui(){
   const a = !!session;
   $('adminArea').hidden = !a; $('admBar').hidden = !a; $('logoutBtn').hidden = !a; $('loginBtn').hidden = a;
-  $('loginBtn').textContent = cust ? '👤 ' + (cust.usuario || 'Mi cuenta') : 'Ingresar';
-  if(a){
-    const vis = {newProd:can('productos'), manCats:can('productos'), migImg:can('productos'), manWa:can('contactos'), manPol:can('politicas'),
-      manOrders:can('pedidos'), manFac:can('facturas') || can('pedidos'), manRoles:isOwner(), exportBtn:isOwner(), impBtn:isOwner()};
-    Object.keys(vis).forEach(id => { $(id).hidden = !vis[id]; });
-    $('admBar').textContent = isOwner() ? '🔒 Modo administrador · los enlaces privados solo los ves tú' : '🔒 Sesión de equipo · Rol: ' + (session.rolNombre || '—');
-  }
 }
 const catOf = id => cats.find(c => c.id === id);
 function render(){
@@ -459,9 +479,9 @@ function card(p, i){
     (onSale(p)?'<span class="badge">-'+Math.round(p.discount)+'%</span>':'')+(p.qty<=0?'<div class="sold">Agotado</div>':'')+'</div>'+
     '<div class="body">'+(c?'<span class="cat" style="background:'+esc(c.color)+'">'+esc(c.name)+'</span>':'')+
     '<h3 data-view="'+esc(p.id)+'">'+esc(p.name)+'</h3><div>'+priceHtml(p)+'</div>'+stockTxt(p)+(dl?'<span class="tag">'+dl+'</span>':'')+
-    (can('enlaces')&&(links[p.id]||[]).length?'<span class="stock" style="color:var(--accent)">🔗 '+links[p.id].length+' enlace'+(links[p.id].length>1?'s':'')+'</span>':'')+
+    (session&&(links[p.id]||[]).length?'<span class="stock" style="color:var(--accent)">🔗 '+links[p.id].length+' enlace'+(links[p.id].length>1?'s':'')+'</span>':'')+
     (p.qty>0?'<button class="add" data-add="'+esc(p.id)+'">'+(inCart?'✓ En tu pedido ('+inCart+')':'🛒 Agregar al pedido')+'</button>':'')+'</div>'+
-    (can('productos')?'<div class="acts"><button data-edit="'+esc(p.id)+'">Editar</button><button class="danger" data-del="'+esc(p.id)+'">Eliminar</button></div>':'')+'</div>';
+    (session?'<div class="acts"><button data-edit="'+esc(p.id)+'">Editar</button><button class="danger" data-del="'+esc(p.id)+'">Eliminar</button></div>':'')+'</div>';
 }
 function showDetail(id){
   const p = prods.find(x => x.id === id); if(!p) return; const c = catOf(p.cat_id);
@@ -471,10 +491,10 @@ function showDetail(id){
     (onSale(p)&&p.offer_end?'<div class="stock warn">Oferta válida hasta el '+esc(p.offer_end.split('-').reverse().join('/'))+'</div>':'')+
     '<div style="margin:6px 0">'+stockTxt(p)+(p.qty>0?' <span class="stock" style="color:var(--muted)">('+p.qty+' en stock)</span>':'')+'</div>'+
     '<p style="white-space:pre-wrap;color:var(--muted);margin:10px 0 0">'+(esc(p.descr)||'Sin descripción.')+'</p>';
-  $('detailBody').innerHTML += '<div class="dact">' + (p.qty > 0 ? '<button class="primary" data-add="'+esc(p.id)+'">🛒 Agregar al pedido</button>' : '') + '<button data-fav="'+esc(p.id)+'">' + (favs.has(p.id) ? '♥ En favoritos' : '♡ Favorito') + '</button></div>';
+  $('detailBody').innerHTML += '<div class="dact">' + (p.qty > 0 ? '<button data-add="'+esc(p.id)+'">🛒 Agregar</button><button class="primary" data-buy="'+esc(p.id)+'">⚡ Comprar ahora</button>' : '') + '<button data-fav="'+esc(p.id)+'">' + (favs.has(p.id) ? '♥ En favoritos' : '♡ Favorito') + '</button></div>';
   const W = p.qty > 0 ? waContactsFor(p) : [];
   if(W.length) $('detailBody').innerHTML += '<details class="wa-box"><summary>💬 Ordenar por WhatsApp</summary><p class="wa-note">' + (isMobile ? '1. Toca un contacto y envía el mensaje.<br>2. Vuelve aquí y pulsa «Enviar con la foto»: elige ese mismo chat.' : '1. Toca un contacto: se copia la foto y se abre el chat.<br>2. En el chat pega la foto con Ctrl + V y envía.') + '</p>' + W.map(c => '<a class="wa" data-wacopy="'+esc(p.id)+'" href="'+esc(waLink(c,p))+'" target="_blank" rel="noopener noreferrer"><b>'+esc(c.name)+'</b><small>+'+esc(waPhone(c.phone))+'</small></a>').join('') + (p.img && navigator.canShare ? '<button class="wa-share" data-share="'+esc(p.id)+'">📷 Enviar con la foto (elige el chat en WhatsApp)</button>' : '') + (p.img ? '<button class="wa-share" data-dl="'+esc(p.id)+'">💾 Descargar foto</button>' : '') + '</details>';
-  if(can('enlaces')){
+  if(session){
     const L = links[p.id] || [];
     $('detailBody').innerHTML += '<div class="privbox"><label>🔒 Enlaces privados (solo administrador)</label>' +
       (L.length ? L.map(l => '<a class="lk" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">🔗 <span>'+esc(l.label||host(l.url))+'</span><small>'+esc(host(l.url))+'</small></a>').join('') : '<span style="color:var(--muted);font-size:.85rem">Este producto no tiene enlaces.</span>') + '</div>';
@@ -507,77 +527,18 @@ document.querySelector('.wrap').addEventListener('click', e => {
   else if(v) showDetail(v.dataset.view);
 });
 
-const authHeaders = {apikey:SUPABASE_KEY, 'Content-Type':'application/json'};
-let authMode = 'in';
-function authErr(j){
-  const m = String(j.msg || j.error_description || j.message || j.error || '').toLowerCase();
-  if(m.includes('invalid login')) return 'Correo o contraseña incorrectos';
-  if(m.includes('already')) return 'Ese correo ya está registrado';
-  if(m.includes('least') || m.includes('weak')) return 'La contraseña es muy débil o corta';
-  if(m.includes('rate') || m.includes('seconds')) return 'Demasiados intentos, espera un momento';
-  if(m.includes('not allowed') || m.includes('disabled')) return 'El registro no está habilitado';
-  if(m.includes('confirm')) return 'Debes confirmar tu correo primero';
-  return 'No se pudo completar' + (m ? ' (' + m.slice(0, 60) + ')' : '');
-}
-function saveCust(){ try { localStorage.setItem('csess', JSON.stringify(cust)); } catch(e){} }
-function setCust(j, rol){
-  const u = j.user || {}, md = u.user_metadata || {};
-  cust = {token:j.access_token, refresh:j.refresh_token, exp:Date.now()/1000 + (j.expires_in || 3600), email:u.email || '', usuario:md.usuario || '', telefono:md.telefono || '', rol:rol || ''};
-  saveCust();
-}
-function custLogout(msg){ cust = null; try { localStorage.removeItem('csess'); } catch(e){} if(msg) toast(msg); ui(); cartUI(); }
-async function custInit(){
-  if(!cust) return;
-  try {
-    const r = await fetch(AUTH + 'token?grant_type=refresh_token', {method:'POST', headers:authHeaders, body:JSON.stringify({refresh_token:cust.refresh})});
-    if(r.ok){ setCust(await r.json(), cust.rol); ui(); cartUI(); } else if(r.status >= 400 && r.status < 500) custLogout();
-  } catch(e){}
-}
-const buyer = () => cust ? {nombre:cust.usuario, telefono:cust.telefono, email:cust.email} : session ? {nombre:'Administrador', telefono:'', email:session.email} : null;
-function setAuthMode(m){
-  authMode = m;
-  $('authTabs').querySelectorAll('[data-am]').forEach(b => b.classList.toggle('on', b.dataset.am === m));
-  $('rUserW').hidden = $('rPhoneW').hidden = $('rPass2W').hidden = m !== 'up';
-  $('authT').textContent = m === 'up' ? 'Crear cuenta' : 'Ingresar'; $('lGo').textContent = m === 'up' ? 'Crear cuenta' : 'Entrar';
-  $('lPass').autocomplete = m === 'up' ? 'new-password' : 'current-password';
-  $('authMsg').textContent = m === 'up' ? 'Tu teléfono y correo se usan solo para atender tus pedidos. La contraseña debe tener al menos 8 caracteres.' : '';
-}
-function openAuth(m){ setAuthMode(m || 'in'); $('lPass').value = ''; $('rPass2').value = ''; $('loginDlg').showModal(); }
-function openAcct(){ $('acctBody').innerHTML = '<b>Usuario:</b> ' + esc(cust.usuario || '—') + '<br><b>Correo:</b> ' + esc(cust.email) + '<br><b>Teléfono:</b> +' + esc(waPhone(cust.telefono)); $('acctDlg').showModal(); }
-$('loginBtn').onclick = () => cust ? openAcct() : openAuth('in');
-$('authTabs').addEventListener('click', e => { const b = e.target.closest('[data-am]'); if(b) setAuthMode(b.dataset.am); });
+$('loginBtn').onclick = () => { $('lPass').value = ''; $('loginDlg').showModal(); $('lEmail').focus(); };
 $('lCancel').onclick = () => $('loginDlg').close();
-$('acctClose').onclick = () => $('acctDlg').close();
-$('acctOut').onclick = () => { $('acctDlg').close(); custLogout('Sesión cerrada'); };
 $('lGo').onclick = async () => {
   const email = $('lEmail').value.trim().toLowerCase(), pass = $('lPass').value;
   if(!email || !pass){ toast('Escribe tu correo y contraseña'); return; }
-  const btn = $('lGo'); btn.disabled = true;
   try {
-    let j;
-    if(authMode === 'up'){
-      const usuario = $('rUser').value.trim(), tel = waPhone($('rPhone').value);
-      if(!/^[\wáéíóúñÁÉÍÓÚÑ.-]{3,20}$/.test(usuario)){ toast('Usuario: de 3 a 20 letras, números, punto, guion'); return; }
-      if(tel.length < 8){ toast('Escribe un número de teléfono válido'); return; }
-      if(pass.length < 8){ toast('La contraseña debe tener al menos 8 caracteres'); return; }
-      if(pass !== $('rPass2').value){ toast('Las contraseñas no coinciden'); return; }
-      const r = await fetch(AUTH + 'signup', {method:'POST', headers:authHeaders, body:JSON.stringify({email, password:pass, data:{usuario, telefono:tel}})});
-      j = await r.json().catch(() => ({})); if(!r.ok){ toast(authErr(j)); return; }
-      if(!j.access_token){ $('loginDlg').close(); toast('Revisa tu correo para confirmar tu cuenta'); return; }
-    } else {
-      const r = await fetch(AUTH + 'token?grant_type=password', {method:'POST', headers:authHeaders, body:JSON.stringify({email, password:pass})});
-      j = await r.json().catch(() => ({})); if(!r.ok){ toast(authErr(j)); return; }
-    }
-    $('loginDlg').close();
-    const em = ((j.user || {}).email || email).toLowerCase(), md = (j.user || {}).user_metadata || {};
-    if(em === ADMIN_EMAIL.toLowerCase()){ saveSess(j, {owner:true, perms:['*'], rolNombre:'Administrador', nombre:'Administrador'}); ui(); render(); toast('Sesión de administrador iniciada ✓'); load(true); }
-    else {
-      let pr = {perms:[], nombre:''}; try { pr = await fetchPerms(j.access_token, em); } catch(e){}
-      if(pr.perms.length){ saveSess(j, {owner:false, perms:pr.perms, rolNombre:pr.nombre, nombre:md.usuario || 'Equipo', telefono:md.telefono || ''}); ui(); render(); toast('Sesión de equipo iniciada ✓'); load(true); }
-      else { setCust(j); ui(); cartUI(); toast('¡Bienvenido, ' + (cust.usuario || 'cliente') + '!'); }
-    }
+    const r = await fetch(AUTH + 'token?grant_type=password', {method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json'}, body:JSON.stringify({email, password:pass})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok){ toast('Correo o contraseña incorrectos'); return; }
+    if(((j.user || {}).email || email).toLowerCase() !== ADMIN_EMAIL.toLowerCase()){ toast('Esta cuenta no es de administrador'); return; }
+    saveSess(j); $('loginDlg').close(); ui(); render(); toast('Sesión iniciada ✓'); load(true);
   } catch(e){ toast('Error de conexión'); }
-  finally { btn.disabled = false; }
 };
 $('lPass').addEventListener('keydown', e => { if(e.key === 'Enter') $('lGo').click(); });
 $('logoutBtn').onclick = () => { logout(); toast('Sesión cerrada'); };
@@ -589,7 +550,6 @@ function openProd(id){
   $('pName').value = p?p.name:''; $('pPrice').value = p?p.price:''; $('pQty').value = p?p.qty:'';
   $('pCat').value = p&&p.cat_id?p.cat_id:''; $('pDisc').value = p&&p.discount?p.discount:''; $('pEnd').value = p&&p.offer_end?p.offer_end:'';
   $('pDesc').value = p?(p.descr||''):''; $('pFile').value=''; thumb(editImg);
-  document.querySelector('#prodDlg .privbox').hidden = !can('enlaces');
   editWa = p && Array.isArray(p.wa_ids) ? [...p.wa_ids] : null; waChecks();
   editLinks = p ? JSON.parse(JSON.stringify(links[p.id]||[])) : []; linkRows(); $('prodDlg').showModal();
 }
@@ -609,7 +569,7 @@ $('pSave').onclick = async () => {
   if(await save(async () => {
     if((row.img||'').startsWith('data:')) row.img = await uploadImg(row.img, row.id);
     await api('tienda_productos', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'});
-    if(can('enlaces')) await api('tienda_links', {method:'POST', body:{id:row.id, items:clean, updated_at:new Date().toISOString()}, prefer:'resolution=merge-duplicates,return=minimal'});
+    await api('tienda_links', {method:'POST', body:{id:row.id, items:clean, updated_at:new Date().toISOString()}, prefer:'resolution=merge-duplicates,return=minimal'});
   })){ if(orig && orig !== row.img) delImg(orig); $('prodDlg').close(); }
 };
 
@@ -641,8 +601,7 @@ $('exportBtn').onclick = async () => {
   }
   let facturas = [];
   try { facturas = await api('tienda_facturas?select=*&order=numero.asc'); } catch(e){ console.warn('facturas', e); }
-  let roles = [], rolesDef = []; try { roles = await api('tienda_roles?select=*'); rolesDef = await api('tienda_roles_def?select=*'); } catch(e){ console.warn('roles', e); }
-  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, politicas:policies, roles, rolesDef, pedidos:orders, facturas};
+  const data = {version:3, fecha:new Date().toISOString(), categorias:cats, productos, enlaces:links, contactos:contacts, politicas:policies, pagos, pedidos:orders, facturas};
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
   a.download = 'respaldo-tienda-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
@@ -677,8 +636,7 @@ $('impFile').addEventListener('change', async e => {
     await upsertAll('tienda_links', lk);
     await upsertAll('tienda_contactos', con);
     await upsertAll('tienda_politicas', d.politicas || []);
-    await upsertAll('tienda_roles_def', d.rolesDef || []);
-    await upsertAll('tienda_roles', d.roles || []);
+    await upsertAll('tienda_pagos', d.pagos || []);
     await upsertAll('tienda_pedidos', ped);
   } catch(err){ console.error(err); toast('Falló la restauración (' + err.message + ')'); await load(true); return; }
   let facMsg = '';
@@ -808,27 +766,28 @@ function setQty(id, d){
 function cartUI(){
   const items = Object.keys(cart).map(id => ({p: prods.find(x => x.id === id), n: cart[id]})).filter(x => x.p && x.p.qty > 0);
   const count = items.reduce((a,x) => a + x.n, 0), total = items.reduce((a,x) => a + x.n * fprice(x.p), 0);
-  $('cBuyer').innerHTML = cust ? '👤 <b>'+esc(cust.usuario || cust.email)+'</b> · 📞 +'+esc(waPhone(cust.telefono)) : '';
+  $('cartN').textContent = count; $('ckBox').hidden = !items.length; renderPagos();
   $('fabN').textContent = count; $('fab').classList.toggle('show', count > 0); $('cartTotal').textContent = money(total);
   $('cartBody').innerHTML = items.length ? items.map(x => '<div class="ci"><div class="cth">'+(x.p.img?'<img src="'+x.p.img+'" alt="">':'🛍️')+'</div><div class="cinfo"><b>'+esc(x.p.name)+'</b><span>'+money(fprice(x.p))+'</span><div class="qtyc"><button data-q="'+esc(x.p.id)+':-1">−</button><em>'+x.n+'</em><button data-q="'+esc(x.p.id)+':1">+</button></div></div><div class="ct">'+money(x.n*fprice(x.p))+'</div></div>').join('') : '<p class="empty" style="padding:30px 0">Tu pedido está vacío.</p>';
   const msg = 'Hola, quiero hacer este pedido:\n' + items.map(x => '• ' + x.n + ' x ' + x.p.name + ' (' + money(fprice(x.p)) + ') = ' + money(x.n * fprice(x.p))).join('\n') + '\nTotal: ' + money(total);
-  $('cartSend').innerHTML = !items.length ? '' : !buyer() ? '<button class="primary" data-auth style="width:100%">Inicia sesión o crea tu cuenta para enviar el pedido</button>' : contacts.length ? '<label>Enviar pedido por WhatsApp a:</label>' + contacts.map(c => '<a class="wa" data-wa="'+esc(c.phone)+'" href="https://wa.me/'+waPhone(c.phone)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(c.name)+'</b><small>+'+esc(waPhone(c.phone))+'</small></a>').join('') : '<p style="color:var(--muted);font-size:.85rem">Aún no hay contactos de WhatsApp configurados.</p>';
+  $('cartSend').innerHTML = !items.length ? '' : contacts.length ? '<label>Enviar pedido por WhatsApp a:</label>' + contacts.map(c => '<a class="wa" data-wa="'+esc(c.phone)+'" href="https://wa.me/'+waPhone(c.phone)+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(c.name)+'</b><small>+'+esc(waPhone(c.phone))+'</small></a>').join('') : '<p style="color:var(--muted);font-size:.85rem">Aún no hay contactos de WhatsApp configurados.</p>';
 }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.08}) : null;
 function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-add]'), f = e.target.closest('[data-fav]'), q = e.target.closest('[data-q]');
   if(a) addCart(a.dataset.add);
-  if(e.target.closest('[data-auth]')){ openAuth('in'); return; }
+  const bu = e.target.closest('[data-buy]'); if(bu){ addCart(bu.dataset.buy); if($('detail').open) $('detail').close(); openCart(true); return; }
   const pl = e.target.closest('[data-pol]'); if(pl){ e.preventDefault(); showPolicies(pl.dataset.pol); return; }
   const w = e.target.closest('a[data-wa]');
   if(w && policies.some(p => p.visible) && !$('cAccept').checked){ e.preventDefault(); toast('Acepta las políticas para enviar tu pedido'); return; }
-  if(w){ const items = getCartItems(); if(items.length){ const by = buyer() || {nombre:'', telefono:'', email:''}, nm = by.nombre, ph = by.telefono; w.href = 'https://wa.me/' + waPhone(w.dataset.wa) + '?text=' + encodeURIComponent(orderMsg(items, nm, ph)); registerOrder(items, nm, ph, by.email); } }
+  if(w && ckInfo().entrega === 'Envío a domicilio' && !ckInfo().dir){ e.preventDefault(); toast('Escribe tu dirección de entrega'); return; }
+  if(w){ const items = getCartItems(); if(items.length){ const nm = $('cName').value.trim(), ph = $('cPhone').value.trim(); w.href = 'https://wa.me/' + waPhone(w.dataset.wa) + '?text=' + encodeURIComponent(orderMsg(items, nm, ph)); registerOrder(items, nm, ph); } }
   if(f) toggleFav(f.dataset.fav, f);
   if(q){ const [id, d] = q.dataset.q.split(':'); setQty(id, +d); }
 });
 const openCart = o => { $('cart').classList.toggle('open', o); $('ov').classList.toggle('open', o); };
-$('fab').onclick = () => openCart(true); $('cartClose').onclick = () => openCart(false); $('ov').onclick = () => openCart(false);
+$('fab').onclick = () => openCart(true); $('cartBtn').onclick = () => openCart(true); $('cartClose').onclick = () => openCart(false); $('ov').onclick = () => openCart(false);
 $('cartClear').onclick = () => { cart = {}; persist(); render(); };
 $('favBtn').onclick = () => { favOnly = !favOnly; render(); };
 $('ctaBtn').onclick = () => $('chips').scrollIntoView({behavior:'smooth'});
@@ -841,13 +800,15 @@ let orders = [], ordFilter = 'nuevo', curOrder = null, lastSig = '';
 const getCartItems = () => Object.keys(cart).map(id => ({p: prods.find(x => x.id === id), n: cart[id]})).filter(x => x.p && x.p.qty > 0);
 const cartTotal = items => items.reduce((a,x) => a + x.n * fprice(x.p), 0);
 function orderMsg(items, nm, ph){
+  const k = ckInfo();
   return 'Hola, quiero hacer este pedido:\n' + items.map(x => '• ' + x.n + ' x ' + x.p.name + ' (' + money(fprice(x.p)) + ') = ' + money(x.n * fprice(x.p))).join('\n') +
-    '\nTotal: ' + money(cartTotal(items)) + (nm ? '\nNombre: ' + nm : '') + (ph ? '\nTeléfono: ' + ph : '');
+    '\nTotal: ' + money(cartTotal(items)) + '\nEntrega: ' + k.entrega + (k.dir ? '\nDirección: ' + k.dir : '') + '\nPago: ' + k.pago + (k.nota ? '\nNota: ' + k.nota : '') +
+    (nm ? '\nNombre: ' + nm : '') + (ph ? '\nTeléfono: ' + ph : '');
 }
-async function registerOrder(items, nm, ph, em){
-  const sig = JSON.stringify(items.map(x => [x.p.id, x.n])) + nm + ph;
+async function registerOrder(items, nm, ph){
+  const ck = ckInfo(), sig = JSON.stringify(items.map(x => [x.p.id, x.n])) + nm + ph + JSON.stringify(ck);
   if(sig === lastSig) return; lastSig = sig;
-  const row = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), status:'nuevo', cliente:nm, telefono:ph, email:em || '',
+  const row = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), status:'nuevo', cliente:nm, telefono:ph, entrega:ck.entrega, direccion:ck.dir, pago:ck.pago, nota:ck.nota,
     items: items.map(x => ({id:x.p.id, name:x.p.name, price:+fprice(x.p).toFixed(2), qty:x.n})), total:+cartTotal(items).toFixed(2)};
   try {
     const r = await fetch(REST + 'tienda_pedidos', {method:'POST', keepalive:true, headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(row)});
@@ -865,7 +826,7 @@ function renderOrders(){
   const list = orders.filter(o => o.status === ordFilter);
   $('ordList').innerHTML = list.length ? list.map(o => '<div class="ord"><div class="oh"><b>'+esc(new Date(o.created_at).toLocaleString('es-GT'))+'</b><span class="st '+esc(o.status)+'">'+esc(o.status)+'</span></div>'+
     '<div style="color:var(--muted);font-size:.85rem">'+(o.cliente||o.telefono ? '👤 '+esc(o.cliente||'Sin nombre')+(o.telefono?' · 📞 '+esc(o.telefono):'')+(o.email?' · ✉️ '+esc(o.email):'') : 'Cliente sin datos')+'</div>'+
-    '<ul>'+(o.items||[]).map(i => '<li>'+i.qty+' × '+esc(i.name)+' — '+money(i.price*i.qty)+'</li>').join('')+'</ul><b>Total: '+money(o.total)+'</b>'+
+    (o.entrega||o.pago ? '<div style="font-size:.85rem;margin-top:4px">🚚 '+esc(o.entrega||'—')+(o.direccion?' · '+esc(o.direccion):'')+'<br>💳 '+esc(o.pago||'—')+(o.nota?'<br>📝 '+esc(o.nota):'')+'</div>' : '')+'<ul>'+(o.items||[]).map(i => '<li>'+i.qty+' × '+esc(i.name)+' — '+money(i.price*i.qty)+'</li>').join('')+'</ul><b>Total: '+money(o.total)+'</b>'+
     '<div class="oa">'+(o.status==='nuevo' ? '<button class="primary" data-oconf="'+esc(o.id)+'">✅ Confirmar compra</button><button class="danger" data-ocan="'+esc(o.id)+'">Cancelar</button>' : '')+
     (o.status==='confirmado' && o.factura_id ? '<button data-ofac="'+esc(o.factura_id)+'">🧾 Ver factura #'+String(o.factura_id).padStart(6,'0')+'</button>' : '')+
     (o.status==='cancelado' ? '<button class="danger" data-odel="'+esc(o.id)+'">Eliminar</button>' : '')+'</div></div>').join('')
@@ -894,7 +855,7 @@ $('ordersDlg').addEventListener('click', async e => {
     curOrder = orders.find(o => o.id === cf.dataset.oconf); if(!curOrder) return;
     const parts = (curOrder.cliente || '').trim().split(/\s+/);
     $('fNom').value = parts[0] || ''; $('fApe').value = parts.slice(1).join(' '); $('fTel').value = curOrder.telefono || '';
-    $('fFecha').value = localToday(); $('fNit').value = 'CF'; $('fDir').value = ''; $('fNota').value = ''; $('fStock').checked = can('productos'); $('fStock').closest('label').hidden = !can('productos');
+    $('fFecha').value = localToday(); $('fNit').value = 'CF'; $('fDir').value = curOrder.direccion || ''; $('fNota').value = curOrder.pago ? 'Pago: ' + curOrder.pago : ''; $('fStock').checked = true;
     $('invFormDlg').showModal();
   }
   if(ca && confirm('¿Cancelar este pedido?')){ if(await save(() => api('tienda_pedidos?id=eq.'+encodeURIComponent(ca.dataset.ocan), {method:'PATCH', body:{status:'cancelado'}, prefer:'return=minimal'}), 'Pedido cancelado')) renderOrders(); }
@@ -909,7 +870,7 @@ $('fGo').onclick = async () => {
   try {
     const f = await insertRep('tienda_facturas', {pedido_id:o.id, fecha:$('fFecha').value || localToday(), nombre, apellido, telefono:$('fTel').value.trim(), nit:$('fNit').value.trim() || 'CF', direccion:$('fDir').value.trim(), nota:$('fNota').value.trim(), items:o.items, total:o.total});
     await api('tienda_pedidos?id=eq.'+encodeURIComponent(o.id), {method:'PATCH', body:{status:'confirmado', factura_id:f.numero}, prefer:'return=minimal'});
-    if($('fStock').checked && can('productos')){
+    if($('fStock').checked){
       for(const it of o.items){ const p = prods.find(x => x.id === it.id); if(p) await api('tienda_productos?id=eq.'+encodeURIComponent(p.id), {method:'PATCH', body:{qty:Math.max(0, p.qty - it.qty)}, prefer:'return=minimal'}); }
     }
     $('invFormDlg').close(); await load(true); renderOrders(); showInvoice(f); toast('Compra confirmada ✓');
@@ -925,7 +886,7 @@ const POL_TPL = [
  {titulo:'Cambios y devoluciones', contenido:'Si recibes un producto dañado o distinto al que pediste, avísanos por WhatsApp lo antes posible, con fotos, para revisar tu caso.\n\nLos cambios y devoluciones se evalúan según el estado del producto y lo acordado al momento de la compra. El plazo para solicitarlos se informa al confirmar tu pedido.'},
  {titulo:'Formas de pago', contenido:'El pago se acuerda directamente con el vendedor por WhatsApp.\n\nUn pedido se considera confirmado solo cuando el vendedor lo confirma y se registra el pago. Los precios y la disponibilidad pueden cambiar sin previo aviso.'},
  {titulo:'Garantía', contenido:'Los productos se entregan en buen estado. Si presentan una falla de fábrica, comunícate con nosotros por WhatsApp para revisar tu caso según lo acordado en la compra.'},
- {titulo:'Privacidad de datos', contenido:'Si creas una cuenta o envías un pedido, guardamos tu nombre de usuario, correo y teléfono, y los usamos únicamente para atender tus pedidos y emitir tu comprobante de compra. Tu contraseña se guarda cifrada y nadie de la tienda puede verla.\n\nLos datos se guardan en un servicio de base de datos en la nube. Puedes pedirnos que eliminemos tus datos escribiéndonos por WhatsApp.\n\nTu carrito y tus favoritos se guardan solo en tu propio dispositivo.'}
+ {titulo:'Privacidad de datos', contenido:'Si escribes tu nombre y teléfono al enviar un pedido, los usamos únicamente para atenderlo y emitir tu comprobante de compra.\n\nLos datos se guardan en un servicio de base de datos en la nube. Puedes pedirnos que eliminemos tus datos escribiéndonos por WhatsApp.\n\nTu carrito y tus favoritos se guardan solo en tu propio dispositivo.'}
 ];
 function footUI(){
   const v = policies.filter(p => p.visible);
@@ -968,96 +929,62 @@ $('polTpl').onclick = async () => {
   if(await save(() => api('tienda_politicas', {method:'POST', body:rows, prefer:'return=minimal'}), 'Plantillas creadas (ocultas)')) polRender();
 };
 
-let facList = [], rolesList = [];
-const facGet = path => api(path);
-function facRender(){
-  const q = $('facQ').value.trim().toLowerCase();
-  const list = facList.filter(f => !q || (String(f.numero) + ' ' + f.nombre + ' ' + f.apellido + ' ' + (f.telefono || '')).toLowerCase().includes(q));
-  $('facList').innerHTML = list.length ? list.map(f => '<div class="crow"><span><b>#'+String(f.numero).padStart(6,'0')+'</b> · '+esc(fmtDate(f.fecha))+' · '+esc((f.nombre||'')+' '+(f.apellido||''))+' · '+money(f.total)+'</span><button data-fv="'+f.numero+'">Ver</button></div>').join('') : '<p style="color:var(--muted)">No hay facturas para mostrar.</p>';
-}
-async function openFac(){
-  try { facList = await facGet('tienda_facturas?select=*&order=numero.desc&limit=300'); } catch(e){ toast('No tienes permiso para ver facturas'); return; }
-  $('facQ').value = ''; facRender(); $('facDlg').showModal();
-}
-$('manFac').onclick = openFac;
-$('facQ').addEventListener('input', facRender);
-$('facClose').onclick = () => $('facDlg').close();
-$('facList').addEventListener('click', e => { const b = e.target.closest('[data-fv]'); if(b){ const f = facList.find(x => String(x.numero) === b.dataset.fv); if(f) showInvoice(f); } });
-
-const PERMS = [
-  {k:'productos', n:'Productos y categorías', d:'Agregar, editar y eliminar productos, categorías, fotos y descuentos'},
-  {k:'enlaces', n:'Enlaces privados', d:'Ver y editar los enlaces privados de cada producto'},
-  {k:'contactos', n:'Contactos de WhatsApp', d:'Crear y editar los números de contacto'},
-  {k:'politicas', n:'Políticas', d:'Crear y editar las políticas de la tienda'},
-  {k:'pedidos', n:'Pedidos y facturación', d:'Ver pedidos, confirmar compras y generar facturas'},
-  {k:'facturas', n:'Ver facturas', d:'Ver las facturas (solo lectura)'}
+let pagos = [], payId = '', editPay = null;
+const DEFAULT_PAGOS = [
+  {id:'efectivo', nombre:'Efectivo', instrucciones:'Pagas en efectivo al recibir o retirar tu pedido.', activo:true},
+  {id:'transferencia', nombre:'Transferencia o depósito bancario', instrucciones:'Te enviaremos los datos de la cuenta por WhatsApp para que hagas tu pago.', activo:true}
 ];
-const permName = k => (PERMS.find(p => p.k === k) || {n:k}).n;
-let roleDefs = [], editRole = null;
-const roleName = id => (roleDefs.find(r => r.id === id) || {nombre:id}).nombre;
-function rolesRender(){
-  $('roleDefs').innerHTML = roleDefs.length ? roleDefs.map(d => {
-    const n = rolesList.filter(r => r.rol === d.id).length;
-    return '<div class="ord"><div class="oh"><b>'+esc(d.nombre)+'</b><span style="color:var(--muted);font-size:.8rem">'+n+' persona'+(n===1?'':'s')+'</span></div>'+
-      (d.descripcion ? '<div style="color:var(--muted);font-size:.85rem">'+esc(d.descripcion)+'</div>' : '')+
-      '<div style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap">'+((d.permisos||[]).map(k => '<span class="st" style="background:var(--accent)">'+esc(permName(k))+'</span>').join('') || '<small style="color:var(--muted)">Sin funciones</small>')+'</div>'+
-      '<div class="oa"><button data-re="'+esc(d.id)+'">Editar</button><button class="danger" data-rx="'+esc(d.id)+'">Eliminar</button></div></div>';
-  }).join('') : '<p style="color:var(--muted)">Aún no hay roles. Crea el primero con «+ Nuevo rol».</p>';
-  $('rolList').innerHTML = rolesList.length ? rolesList.map(r => '<div class="crow"><span><b>'+esc(r.email)+'</b> · '+esc(roleName(r.rol))+'</span><button class="danger" data-rd="'+esc(r.email)+'">Quitar</button></div>').join('') : '<p style="color:var(--muted)">Aún no hay personas con roles.</p>';
-  $('rolSel').innerHTML = roleDefs.map(d => '<option value="'+esc(d.id)+'">'+esc(d.nombre)+'</option>').join('');
+const PAY_TPL = [
+  {nombre:'Efectivo', instrucciones:'Pagas en efectivo al recibir o retirar tu pedido.'},
+  {nombre:'Transferencia o depósito bancario', instrucciones:'Banco: \nCuenta: \nNombre: \n\nEnvía tu comprobante por WhatsApp para confirmar el pedido.'},
+  {nombre:'Contra entrega', instrucciones:'Pagas al momento de recibir tu pedido. Coordina con el vendedor la zona de entrega.'}
+];
+const payList = () => { const a = pagos.filter(p => p.activo); return a.length ? a : DEFAULT_PAGOS; };
+function renderPagos(){
+  const l = payList(); if(!l.some(p => p.id === payId)) payId = l[0].id;
+  $('ckPagos').innerHTML = l.map(p => '<label class="opt"><input type="radio" name="pay" value="'+esc(p.id)+'" '+(p.id===payId?'checked':'')+'><span><b>'+esc(p.nombre)+'</b></span></label>').join('');
+  const cur = l.find(p => p.id === payId); $('ckPagoInfo').textContent = cur ? (cur.instrucciones || '') : '';
 }
-async function rolesLoad(){
-  try { roleDefs = await api('tienda_roles_def?select=*&order=created_at.asc'); rolesList = await api('tienda_roles?select=*&order=created_at.asc'); }
-  catch(e){ roleDefs = []; rolesList = []; toast('No se pudieron cargar los roles (¿ejecutaste el SQL?)'); }
-  rolesRender();
+function ckInfo(){
+  const ent = (document.querySelector('input[name=ent]:checked') || {}).value || 'retiro', pg = payList().find(p => p.id === payId) || payList()[0];
+  return {entrega: ent === 'domicilio' ? 'Envío a domicilio' : 'Retiro en tienda', dir: ent === 'domicilio' ? $('ckDir').value.trim() : '', pago: pg ? pg.nombre : '', nota: $('ckNota').value.trim()};
 }
-$('manRoles').onclick = async () => { await rolesLoad(); $('rolesDlg').showModal(); };
-$('rolClose').onclick = () => $('rolesDlg').close();
-$('rolTabs').addEventListener('click', e => {
-  const b = e.target.closest('[data-rt]'); if(!b) return;
-  $('rolTabs').querySelectorAll('[data-rt]').forEach(x => x.classList.toggle('on', x === b));
-  $('rolPaneRoles').hidden = b.dataset.rt !== 'roles'; $('rolPanePeople').hidden = b.dataset.rt !== 'people';
+$('ckBox').addEventListener('change', e => {
+  if(e.target.name === 'pay'){ payId = e.target.value; renderPagos(); }
+  if(e.target.name === 'ent') $('ckDir').hidden = e.target.value !== 'domicilio';
 });
-function openRoleForm(d){
-  editRole = d || null; $('rfT').textContent = d ? 'Editar rol' : 'Nuevo rol';
-  $('rfName').value = d ? d.nombre : ''; $('rfDesc').value = d ? (d.descripcion || '') : '';
-  $('rfPerms').innerHTML = PERMS.map(p => '<label class="pk"><input type="checkbox" value="'+p.k+'" '+(d && (d.permisos||[]).includes(p.k) ? 'checked' : '')+'><span><b>'+esc(p.n)+'</b><small>'+esc(p.d)+'</small></span></label>').join('');
-  $('roleFormDlg').showModal();
-}
-$('roleNew').onclick = () => openRoleForm(null);
-$('rfCancel').onclick = () => $('roleFormDlg').close();
-$('rfSave').onclick = async () => {
-  const nombre = $('rfName').value.trim(); if(!nombre){ toast('Escribe un nombre para el rol'); return; }
-  const permisos = [...$('rfPerms').querySelectorAll('input:checked')].map(i => i.value);
-  if(!permisos.length){ toast('Marca al menos una función'); return; }
-  const row = {id: editRole ? editRole.id : Date.now().toString(36) + Math.random().toString(36).slice(2,5), nombre, descripcion:$('rfDesc').value.trim(), permisos};
-  try { await api('tienda_roles_def', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'}); $('roleFormDlg').close(); toast('Rol guardado ✓'); await rolesLoad(); }
-  catch(e){ toast('No se pudo guardar el rol (' + e.message + ')'); }
-};
-$('roleDefs').addEventListener('click', async e => {
-  const ed = e.target.closest('[data-re]'), de = e.target.closest('[data-rx]');
-  if(ed) openRoleForm(roleDefs.find(x => x.id === ed.dataset.re));
-  if(de){
-    const id = de.dataset.rx, n = rolesList.filter(r => r.rol === id).length;
-    if(!confirm('¿Eliminar el rol «' + roleName(id) + '»?' + (n ? '\nSe quitará el acceso a ' + n + ' persona(s).' : ''))) return;
-    try { await api('tienda_roles?rol=eq.' + encodeURIComponent(id), {method:'DELETE'}); await api('tienda_roles_def?id=eq.' + encodeURIComponent(id), {method:'DELETE'}); toast('Rol eliminado'); await rolesLoad(); }
-    catch(err){ toast('No se pudo eliminar el rol'); }
-  }
-});
-$('rolAdd').onclick = async () => {
-  const email = $('rolEmail').value.trim().toLowerCase(), rol = $('rolSel').value;
-  if(!/^\S+@\S+\.\S+$/.test(email)){ toast('Escribe un correo válido'); return; }
-  if(!rol){ toast('Primero crea un rol'); return; }
-  if(email === ADMIN_EMAIL.toLowerCase()){ toast('Ese es tu correo de administrador'); return; }
-  try { await api('tienda_roles', {method:'POST', body:{email, rol}, prefer:'resolution=merge-duplicates,return=minimal'}); $('rolEmail').value = ''; toast('Rol asignado ✓'); await rolesLoad(); }
-  catch(e){ toast('No se pudo asignar el rol (' + e.message + ')'); }
-};
-$('rolList').addEventListener('click', async e => {
-  const b = e.target.closest('[data-rd]');
-  if(b && confirm('¿Quitar el rol a ' + b.dataset.rd + '?')){ try { await api('tienda_roles?email=eq.' + encodeURIComponent(b.dataset.rd), {method:'DELETE'}); toast('Rol quitado'); await rolesLoad(); } catch(err){ toast('No se pudo quitar el rol'); } }
-});
+$('ctaOffers').onclick = () => { const o = $('offersWrap'); (o.hidden ? $('chips') : o).scrollIntoView({behavior:'smooth'}); };
 
-custInit();
+/* ---------- métodos de pago (admin) ---------- */
+function payRender(){
+  $('payList').innerHTML = pagos.length ? pagos.map(p => '<div class="crow"><span><b>'+esc(p.nombre)+'</b> <small style="color:var(--muted)">'+(p.activo?'· Activo':'· Inactivo')+'</small></span><button data-pe="'+esc(p.id)+'">Editar</button><button class="danger" data-pd="'+esc(p.id)+'">Eliminar</button></div>').join('') : '<p style="color:var(--muted)">Aún no hay métodos. Mientras tanto se muestran «Efectivo» y «Transferencia» por defecto.</p>';
+}
+function openPayForm(p){
+  editPay = p || null; $('payFT').textContent = p ? 'Editar método de pago' : 'Nuevo método de pago';
+  $('payN').value = p ? p.nombre : ''; $('payI').value = p ? (p.instrucciones || '') : ''; $('payO').value = p ? p.orden : pagos.length + 1; $('payA').checked = p ? !!p.activo : true;
+  $('payFormDlg').showModal();
+}
+$('manPay').onclick = () => { payRender(); $('payAdmDlg').showModal(); };
+$('payAdmClose').onclick = () => $('payAdmDlg').close();
+$('payNew').onclick = () => openPayForm(null);
+$('payFCancel').onclick = () => $('payFormDlg').close();
+$('payFSave').onclick = async () => {
+  const nombre = $('payN').value.trim(); if(!nombre){ toast('Escribe un nombre'); return; }
+  const row = {id: editPay ? editPay.id : Date.now().toString(36) + Math.random().toString(36).slice(2,5), nombre, instrucciones:$('payI').value, orden:parseInt($('payO').value) || 0, activo:$('payA').checked, updated_at:new Date().toISOString()};
+  if(await save(() => api('tienda_pagos', {method:'POST', body:row, prefer:'resolution=merge-duplicates,return=minimal'}), 'Método guardado')){ $('payFormDlg').close(); payRender(); }
+};
+$('payList').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-pe]'), de = e.target.closest('[data-pd]');
+  if(ed) openPayForm(pagos.find(x => x.id === ed.dataset.pe));
+  if(de && confirm('¿Eliminar este método de pago?')){ if(await save(() => api('tienda_pagos?id=eq.'+encodeURIComponent(de.dataset.pd), {method:'DELETE'}), 'Método eliminado')) payRender(); }
+});
+$('payTpl').onclick = async () => {
+  const rows = PAY_TPL.filter(t => !pagos.some(p => p.nombre === t.nombre)).map((t, i) => ({id:Date.now().toString(36) + i, nombre:t.nombre, instrucciones:t.instrucciones, orden:pagos.length + i + 1, activo:false}));
+  if(!rows.length){ toast('Los ejemplos ya existen'); return; }
+  if(!confirm('Se crearán ' + rows.length + ' métodos de ejemplo, inactivos, para que los edites y actives. ¿Continuar?')) return;
+  if(await save(() => api('tienda_pagos', {method:'POST', body:rows, prefer:'return=minimal'}), 'Ejemplos creados (inactivos)')) payRender();
+};
+
 ui(); render();
 load().then(() => { const m = location.hash.match(/^#p-(.+)$/); if(m) showDetail(decodeURIComponent(m[1])); });
 setInterval(() => { if(!document.hidden && !document.querySelector('dialog[open]')) load(true); }, 20000);
